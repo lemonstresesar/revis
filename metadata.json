@@ -1,0 +1,8 @@
+{
+  "name": "rrevision",
+  "description": "Application PWA de révision hors ligne pour le Génie Informatique Semestre 3 (IUT de Douala) : exercices de démarrage, fiches de cours, corrigés SN/RAT, QCM, flashcards et laboratoires interactifs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
