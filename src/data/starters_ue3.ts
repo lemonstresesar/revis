@@ -107,4 +107,37 @@ export const STARTERS_UE3: StarterExercise[] = [
     explanation:
       'La loi relative à la cybersécurité et à la cybercriminalité au Cameroun est la Loi n° 2010/012 du 21 décembre 2010.\nPour ne pas confondre les textes du cours :\n• Loi n° 2000/011 : droit d’auteur et droits voisins (protection des logiciels).\n• Loi n° 2010/012 : cybersécurité, cybercriminalité et commerce électronique.\n• Loi n° 2010/013 : communications électroniques.',
   },
+
+  // ── GI 333 : Statistique et probabilité ────────────────────────────────────
+  {
+    id: 'start-gi333-1',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    title: 'Probabilité d’être malade après un test positif',
+    context: 'Théorème de Bayes et taux de base (Partie II).',
+    prompt:
+      'Une maladie touche 0,1 % de la population. Un test est positif dans 90 % des cas chez les malades et négatif dans 97 % des cas chez les personnes saines. Une personne testée positive est réellement malade avec quelle probabilité ? Répondre en pourcentage, arrondi au dixième.',
+    placeholder: 'Pourcentage (ex. 12,3)',
+    answerType: 'number',
+    unit: '%',
+    expectedNumeric: 2.9,
+    numericTolerance: 0.05,
+    explanation:
+      '1. Hypothèses : P(H) = 0,001 (malade), P(O | H) = 0,9 et P(O | non H) = 1 − 0,97 = 0,03 (O = test positif).\n2. Probabilités totales : P(O) = 0,9 × 0,001 + 0,03 × 0,999 = 0,0009 + 0,02997 = 0,03087.\n3. Bayes : P(H | O) = 0,0009 / 0,03087 ≈ 0,0292, soit environ 2,9 %.\nLa faible prévalence (taux de base) rend la plupart des tests positifs faux : ne pas confondre P(H | O) et P(O | H).',
+  },
+  {
+    id: 'start-gi333-2',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    title: 'Variance empirique d’une série brute',
+    context: 'Indicateurs de dispersion (Partie I).',
+    prompt:
+      'Calculer la variance empirique (division par n) de la série S = {2, 0, 6, 3, −1}.',
+    placeholder: 'Valeur de la variance',
+    answerType: 'number',
+    expectedNumeric: 6,
+    numericTolerance: 0,
+    explanation:
+      '1. Moyenne : x̄ = (2 + 0 + 6 + 3 − 1)/5 = 10/5 = 2.\n2. Écarts au carré : (2 − 2)² = 0, (0 − 2)² = 4, (6 − 2)² = 16, (3 − 2)² = 1, (−1 − 2)² = 9, soit une somme de 30.\n3. Variance : σ² = 30/5 = 6 (et σ = √6 ≈ 2,45).\nVérification avec σ² = moyenne des carrés − carré de la moyenne : (4 + 0 + 36 + 9 + 1)/5 − 2² = 10 − 4 = 6.',
+  },
 ];

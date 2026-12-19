@@ -51,7 +51,7 @@ export const UES: UE[] = [
     accentBg: 'bg-amber-600',
     borderClass: 'border-amber-500/30',
     textClass: 'text-amber-700 dark:text-amber-300',
-    subjectCodes: ['GI 312', 'GI-GRT 312', 'GI 315'],
+    subjectCodes: ['GI 312', 'GI-GRT 312', 'GI 315', 'GI 333'],
   },
 ];
 
@@ -333,6 +333,92 @@ export const INITIAL_FLASHCARDS: Flashcard[] = [
     ueId: 'ue33',
     front: 'Droit TIC — Délai de rétractation selon la Loi-cadre n° 2011/012 ?',
     back: '14 jours pour le consommateur (Loi-cadre n° 2011/012), à distinguer des 7 jours ouvrables spécifiques au commerce électronique (Loi n° 2010/012, Art. 30).',
+  },
+
+  // GI 333 — Statistique et Probabilité
+  {
+    id: 'fc-gi333-1',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    front: 'Stats — Quelle règle donne le nombre de classes d’un histogramme ?',
+    back: 'La règle de Sturges : k ≈ 1 + log₂(n). La largeur vaut h = (a_k − a_0)/k et la hauteur du i-ème rectangle n_i/(n·h_i), de sorte que l’aire d’un rectangle égale la fréquence de sa classe.',
+  },
+  {
+    id: 'fc-gi333-2',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    front: 'Stats — Formules de la variance, de l’écart-type et du coefficient de variation ?',
+    back: 'σ² = (1/n)Σ(x_i − x̄)² = moyenne des carrés − carré de la moyenne ; σ = √σ² ; CV = σ/x̄. De plus var(aX + b) = a²·var(X). Sous R, var() divise par n − 1.',
+  },
+  {
+    id: 'fc-gi333-3',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    front: 'Stats — Équation de la droite de régression de y en x ?',
+    back: 'ŷ = β₁x + β₀ avec β₁ = cov(x, y)/σ_x² et β₀ = ȳ − β₁·x̄ ; elle minimise l’erreur quadratique moyenne. Le coefficient de corrélation est r = cov(x, y)/(σ_x σ_y).',
+  },
+  {
+    id: 'fc-gi333-4',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    front: 'Stats — Corrélation et causalité : que retenir ?',
+    back: 'Corrélation ≠ causalité. Si X et Y sont corrélés : Y peut causer X, X et Y peuvent avoir une cause commune Z, ou le lien peut être accidentel.',
+  },
+  {
+    id: 'fc-gi333-5',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    front: 'Stats — Qu’est-ce que le paradoxe de Simpson ?',
+    back: 'Une tendance observée sur l’ensemble s’inverse dans chaque sous-groupe. Il faut un facteur de confusion (ex. la taille des tumeurs) et une répartition non homogène de l’échantillon.',
+  },
+  {
+    id: 'fc-gi333-6',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    front: 'Proba — Probabilité conditionnelle, indépendance et théorème de Bayes ?',
+    back: 'P(A|B) = P(A ∩ B)/P(B). Indépendance : P(A ∩ B) = P(A)·P(B). Bayes : P(A|B) = P(B|A)·P(A)/P(B), avec P(B) = P(B|A)P(A) + P(B|Ā)P(Ā).',
+  },
+  {
+    id: 'fc-gi333-7',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    front: 'Proba — Test de dépistage : quelles erreurs éviter ?',
+    back: 'Ne pas confondre P(A|B) et P(B|A), ne pas négliger le taux de base (prévalence), tenir compte des faux positifs et faux négatifs. Maladie à 0,1 %, test à 90 % et 97 % : P(malade | positif) ≈ 2,9 %.',
+  },
+  {
+    id: 'fc-gi333-8',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    front: 'Proba — Espérance et variance d’une variable aléatoire ?',
+    back: 'E(X) = Σ x_i P(X = x_i) (ou ∫ x f(x) dx) ; V(X) = E(X²) − E(X)². Si X et Y sont indépendantes : E(XY) = E(X)E(Y) et V(X + Y) = V(X) + V(Y).',
+  },
+  {
+    id: 'fc-gi333-9',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    front: 'Proba — Binomiale, géométrique, exponentielle : situation et espérance ?',
+    back: 'B(n, p) : nombre de succès sur n épreuves, E = np, V = np(1 − p). G(p) : rang du premier succès, E = 1/p. E(λ) : durée de vie ou temps d’attente, densité λe^(−λx), E = 1/λ.',
+  },
+  {
+    id: 'fc-gi333-10',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    front: 'Proba — Loi des grands nombres et théorème central limite ?',
+    back: 'LGN : la moyenne empirique converge en probabilité vers E(X). TCL : √n(X̄_n − E(X))/σ converge en loi vers N(0, 1), donc X̄_n ≈ N(μ, σ²/n) pour n grand.',
+  },
+  {
+    id: 'fc-gi333-11',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    front: 'Estimation — Intervalle de confiance de la moyenne : quelle formule selon le cas ?',
+    back: 'Grand échantillon (n > 30) ou σ connu : x̄ ± q(1 − α/2)·σ/√n (S si σ inconnu). Petit échantillon gaussien avec σ inconnu : x̄ ± t(n − 1 ; 1 − α/2)·S_c/√n. Pour 95 %, q = 1,96.',
+  },
+  {
+    id: 'fc-gi333-12',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    front: 'Estimation — Pourquoi diviser par n − 1 ? Et l’intervalle d’une proportion ?',
+    back: 'S² = (1/n)Σ(x_i − x̄)² est biaisé : E(S²) = ((n − 1)/n)σ² ; S_c² = (1/(n − 1))Σ(x_i − x̄)² est sans biais. Proportion : p̂ ± q(1 − α/2)·√(p̂(1 − p̂)/n), valable si n·p̂ > 5 et n(1 − p̂) > 5.',
   },
 ];
 
@@ -640,5 +726,17 @@ export const ARCHIVE_DOCUMENTS: ArchiveDocument[] = [
     pages: 56,
     pdfUrl: '/assets/aistudio/SUPPORT_DE_COURS_-_NIV_2_GI_-_DROIT_ET_ASPECTS_JURIDIQUES_DES_TIC_2024-2025_68c03f0b.pdf',
     contents: ['Loi 2000/011 (droit d’auteur)', 'Lois 2010/012 & 2010/013', 'Loi-cadre 2011/012 (consommateur)'],
+  },
+  // UE 3 — GI 333
+  {
+    id: 'doc-gi333',
+    title: 'Statistique et Probabilité — DUT 2 GI (290 diapositives)',
+    ueCode: 'UE 3',
+    subjectCode: 'GI 333',
+    category: 'Stat & Proba',
+    session: 'COURS',
+    pages: 290,
+    pdfUrl: '/assets/aistudio/Statistique_Probabilite_IUT_6ec1d881.pdf',
+    contents: ['Statistique descriptive & régression', 'Probabilités, Bayes & lois usuelles', 'Théorèmes limites & intervalles de confiance'],
   },
 ];

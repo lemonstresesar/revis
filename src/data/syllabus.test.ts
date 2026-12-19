@@ -23,15 +23,16 @@ const EXPECTED_SUBJECT_CODES = [
   'GI 312',
   'GI-GRT 312',
   'GI 315',
+  'GI 333',
 ];
 
-test('structure des UEs et des 10 matières DUT 2 GI', () => {
+test('structure des UEs et des 11 matières DUT 2 GI', () => {
   assert.equal(UES.length, 3);
   assert.deepEqual(
     UES.map((u) => u.subjectCodes.length),
-    [4, 3, 3]
+    [4, 3, 4]
   );
-  assert.equal(ALL_SUBJECTS.length, 10);
+  assert.equal(ALL_SUBJECTS.length, 11);
   assert.deepEqual(
     ALL_SUBJECTS.map((s) => s.code),
     EXPECTED_SUBJECT_CODES
@@ -132,8 +133,8 @@ test('aucune mention de Python dans tout le dossier src/data/', () => {
   }
 });
 
-test('les 27 PDF d’archives pointent vers des fichiers existants sous public/assets/aistudio/', () => {
-  assert.equal(ARCHIVE_DOCUMENTS.length, 27, 'Les 27 PDF importés doivent tous être référencés');
+test('les 28 PDF d’archives pointent vers des fichiers existants sous public/assets/aistudio/', () => {
+  assert.equal(ARCHIVE_DOCUMENTS.length, 28, 'Les 28 PDF importés doivent tous être référencés');
   for (const doc of ARCHIVE_DOCUMENTS) {
     assert.ok(
       doc.pdfUrl.startsWith('/assets/aistudio/'),

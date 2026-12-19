@@ -426,4 +426,155 @@ export const QRO_UE3: QroQuestion[] = [
       { label: 'Devoir de conseil et sécurité', keywords: ['devoir de conseil', 'information', 'securite', 'ethique', 'deontologie'] },
     ],
   },
+
+  // ======================== GI 333 — Statistique et Probabilité (10) ========================
+  {
+    id: 'qro-gi333-1',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    prompt:
+      'Distinguez la statistique descriptive de la statistique inférentielle, puis définissez population, individu et échantillon.',
+    modelAnswer:
+      'La statistique descriptive résume l’information contenue dans les données (représentations graphiques, indicateurs de position, de dispersion et de relation, régression) ; les probabilités y jouent un rôle mineur. La statistique inférentielle prévoit et décide à partir des observations (estimation, intervalles de confiance, tests) et exige un modèle probabiliste ainsi que la maîtrise des risques d’erreur. La population est l’ensemble des objets équivalents étudiés, ses éléments sont les individus ; comme elle est trop vaste pour être observée exhaustivement, on étudie un échantillon, sous-ensemble de n individus choisis au hasard.',
+    keyConcepts: [
+      { label: 'Descriptive : résumer les données', keywords: ['descriptive', 'resumer', 'indicateurs', 'graphiques'] },
+      { label: 'Inférentielle : estimer, décider, modèle probabiliste', keywords: ['inferentielle', 'estimation', 'intervalle', 'prevoir', 'decider', 'modele'] },
+      { label: 'Population, individus, échantillon', keywords: ['population', 'individu', 'echantillon'] },
+    ],
+  },
+  {
+    id: 'qro-gi333-2',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    prompt:
+      'Expliquez comment construire un histogramme pour une variable continue : nombre de classes, largeur, hauteur des rectangles et signification de l’aire.',
+    modelAnswer:
+      'Les valeurs étant presque toutes distinctes, on regroupe les observations en k classes. Le nombre de classes est donné par la règle de Sturges, k ≈ 1 + log₂(n). On choisit les bornes a_0 et a_k légèrement en dehors du minimum et du maximum, puis la largeur h = (a_k − a_0)/k. L’histogramme est formé de rectangles dont la base est la classe et dont l’aire est égale à la fréquence de la classe : la hauteur du i-ème rectangle vaut donc n_i/(n·h_i).',
+    keyConcepts: [
+      { label: 'Regroupement en classes (variable continue)', keywords: ['classes', 'regroup', 'continue'] },
+      { label: 'Règle de Sturges k ≈ 1 + log2 n', keywords: ['sturges', 'log2', 'logarithme'] },
+      { label: 'Hauteur n_i/(n h_i)', keywords: ['hauteur', 'n_i/', 'divise par la largeur', 'divisee par la largeur'] },
+      { label: 'Aire = fréquence de la classe', keywords: ['aire', 'frequence'] },
+    ],
+  },
+  {
+    id: 'qro-gi333-3',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    prompt:
+      'Pourquoi la moyenne et la médiane ne suffisent-elles pas à décrire une série ? Citez les indicateurs de dispersion et interprétez l’écart-type.',
+    modelAnswer:
+      'Des séries très différentes peuvent avoir la même moyenne et la même médiane : {2, 3, 4}, {0, 2, 3, 4, 6} et {3} valent toutes 3 pour les deux. Il faut donc des indicateurs de dispersion : l’étendue (max − min), l’écart moyen, la variance σ² = (1/n)Σ(x_i − x̄)², l’écart-type σ = √σ² et le coefficient de variation CV = σ/x̄ (dispersion relative, sans dimension). Plus l’écart-type est faible, plus les valeurs sont regroupées autour de la moyenne et plus la série est homogène.',
+    keyConcepts: [
+      { label: 'Même moyenne/médiane, séries différentes', keywords: ['meme moyenne', 'memes', 'ne suffisent', 'ne distinguent', 'meme mediane'] },
+      { label: 'Étendue, écart moyen, variance, écart-type', keywords: ['etendue', 'variance', 'ecart-type', 'ecart type', 'ecart moyen'] },
+      { label: 'Coefficient de variation σ/x̄', keywords: ['coefficient de variation', 'dispersion relative', 'sans dimension'] },
+      { label: 'Écart-type faible = valeurs groupées', keywords: ['homogene', 'regroupe', 'autour de la moyenne', 'faible'] },
+    ],
+  },
+  {
+    id: 'qro-gi333-4',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    prompt:
+      'Définissez la droite de régression linéaire de y en x : critère, formules des coefficients et lecture du coefficient de corrélation. Pourquoi corrélation ne signifie-t-elle pas causalité ?',
+    modelAnswer:
+      'La droite de régression ŷ = β₁x + β₀ est celle qui minimise l’erreur quadratique moyenne (1/n)Σ(y_i − ŷ_i)² (moindres carrés), avec β₁ = cov(x, y)/σ_x² et β₀ = ȳ − β₁x̄. Le coefficient de corrélation r = cov(x, y)/(σ_x σ_y) mesure la qualité de l’ajustement linéaire : proche de 1 en valeur absolue, le modèle est satisfaisant. Une corrélation n’implique pas une causalité : Y peut causer X, X et Y peuvent avoir une cause commune Z, ou le lien peut être accidentel.',
+    keyConcepts: [
+      { label: 'Moindres carrés (erreur quadratique moyenne)', keywords: ['moindres carres', 'quadratique', 'minimise'] },
+      { label: 'β₁ = cov/σx² et β₀ = ȳ − β₁x̄', keywords: ['covariance', 'cov(x, y)', 'pente', 'beta', 'variance de x'] },
+      { label: 'Coefficient de corrélation r proche de 1', keywords: ['coefficient de correlation', 'proche de 1', 'lineaire'] },
+      { label: 'Corrélation ≠ causalité (cause commune, lien accidentel)', keywords: ['causalite', 'cause commune', 'accidentel', 'cause'] },
+    ],
+  },
+  {
+    id: 'qro-gi333-5',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    prompt:
+      'Énoncez le théorème de Bayes, expliquez ses termes (a priori, vraisemblance, a posteriori) et citez les erreurs de raisonnement à éviter avec un test de dépistage.',
+    modelAnswer:
+      'Le théorème de Bayes s’écrit P(A|B) = P(B|A)·P(A)/P(B), avec P(B) = P(B|A)P(A) + P(B|Ā)P(Ā) (probabilités totales). P(A) est la probabilité a priori, P(B|A) la vraisemblance des observations et P(A|B) la probabilité a posteriori : la formule révise un degré de confiance à la lumière des observations. Il faut éviter de confondre P(A|B) et P(B|A), de négliger le taux de base (la prévalence), et d’oublier les faux positifs et faux négatifs. Exemple : maladie à 0,1 %, test positif à 90 % chez les malades et négatif à 97 % chez les sains : un patient positif n’est malade qu’avec une probabilité d’environ 2,9 %.',
+    keyConcepts: [
+      { label: 'Formule P(A|B) = P(B|A)P(A)/P(B)', keywords: ['p(b|a)', 'probabilites totales', 'p(a|b)', 'formule de bayes'] },
+      { label: 'A priori, vraisemblance, a posteriori', keywords: ['a priori', 'vraisemblance', 'a posteriori'] },
+      { label: 'Ne pas confondre P(A|B) et P(B|A)', keywords: ['confondre', 'confusion', 'inverser'] },
+      { label: 'Taux de base et faux positifs', keywords: ['taux de base', 'prevalence', 'faux positif', 'faux negatif'] },
+    ],
+  },
+  {
+    id: 'qro-gi333-6',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    prompt:
+      'Définissez une probabilité conditionnelle et l’indépendance de deux événements. Donnez un exemple d’événements indépendants et un exemple d’événements non indépendants.',
+    modelAnswer:
+      'La probabilité conditionnelle de A sachant B est P(A|B) = P(A ∩ B)/P(B), avec P(A ∩ B) = P(A|B)P(B) = P(B|A)P(A). A est indépendant de B si P(A|B) = P(A), ce qui équivaut à P(A ∩ B) = P(A)P(B) : connaître B ne change pas les chances de A. Exemple d’indépendance : deux lancers de dé, A = premier lancer pair, B = second lancer pair, P(A ∩ B) = 1/4 = (1/2)(1/2). Contre-exemple : deux lancers de pièce, A = deux piles et B = au moins un pile : P(A ∩ B) = 1/4 alors que P(A)P(B) = 3/16.',
+    keyConcepts: [
+      { label: 'P(A|B) = P(A∩B)/P(B)', keywords: ['conditionnelle', 'sachant', 'p(a|b)', 'divise par p(b)'] },
+      { label: 'Indépendance : P(A∩B) = P(A)P(B)', keywords: ['independan', 'p(a)p(b)', 'produit', 'ne change pas'] },
+      { label: 'Exemple concret (dés ou pièces)', keywords: ['piece', 'pile', 'pair', 'lancer'] },
+    ],
+  },
+  {
+    id: 'qro-gi333-7',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    prompt:
+      'Distinguez variable aléatoire discrète et continue. Précisez pour chacune ce qui caractérise sa loi, comment on calcule P(a ≤ X ≤ b), l’espérance et la variance.',
+    modelAnswer:
+      'Une variable aléatoire est une fonction X : Ω → ℝ. Discrète, elle prend des valeurs isolées : sa loi est la suite des P(X = x_k), la fonction de répartition F(x) = P(X ≤ x) est en escalier, et l’espérance vaut E(X) = Σ x_i P(X = x_i). Continue, elle prend ses valeurs dans un intervalle : sa loi est donnée par une densité f ≥ 0 d’aire totale 1, P(a ≤ X ≤ b) = F(b) − F(a) est l’aire sous la courbe entre a et b, et l’espérance vaut E(X) = ∫ x f(x) dx. Dans les deux cas, la variance est V(X) = E(X²) − E(X)².',
+    keyConcepts: [
+      { label: 'Discrète : valeurs isolées, loi P(X = k)', keywords: ['discrete', 'p(x=k)', 'p(x = k)', 'isolee', 'denombrable'] },
+      { label: 'Continue : densité et aire', keywords: ['densite', 'aire', 'integrale', 'continue'] },
+      { label: 'Fonction de répartition F(b) − F(a)', keywords: ['repartition', 'f(b)', 'f(a)'] },
+      { label: 'Espérance et variance E(X²) − E(X)²', keywords: ['esperance', 'variance', 'moins le carre', 'carre de l esperance'] },
+    ],
+  },
+  {
+    id: 'qro-gi333-8',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    prompt:
+      'Pour chacune des lois suivantes, indiquez la situation qu’elle modélise et ses paramètres : Bernoulli, binomiale, géométrique, exponentielle, normale.',
+    modelAnswer:
+      'La loi de Bernoulli B(p) décrit une épreuve à deux issues (succès avec probabilité p, échec avec 1 − p). La loi binomiale B(n, p) compte les succès sur n épreuves de Bernoulli indépendantes : espérance np, variance np(1 − p). La loi géométrique G(p) donne le rang du premier succès (temps d’attente), d’espérance 1/p. La loi exponentielle E(λ), de densité λe^(−λx) sur x ≥ 0, modélise une durée de vie ou un temps entre deux événements, d’espérance 1/λ. La loi normale N(μ, σ²) modélise des phénomènes issus de nombreux événements aléatoires ; μ est un paramètre de position et σ un paramètre de dispersion.',
+    keyConcepts: [
+      { label: 'Bernoulli : une épreuve, succès/échec', keywords: ['bernoulli', 'succes', 'echec', 'deux issues'] },
+      { label: 'Binomiale : n épreuves, np et np(1−p)', keywords: ['binomiale', 'n epreuves', 'independantes'] },
+      { label: 'Géométrique : rang du premier succès', keywords: ['geometrique', 'premier succes', 'temps d attente', 'rang'] },
+      { label: 'Exponentielle : durée de vie', keywords: ['exponentielle', 'duree de vie', 'lambda'] },
+      { label: 'Normale : paramètres μ et σ', keywords: ['normale', 'gaussienne', 'position', 'dispersion', 'ecart-type', 'ecart type'] },
+    ],
+  },
+  {
+    id: 'qro-gi333-9',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    prompt:
+      'Énoncez la loi faible des grands nombres et le théorème central limite, puis expliquez leur utilité en statistique.',
+    modelAnswer:
+      'Loi faible des grands nombres : pour des variables non corrélées de même espérance E(X) et de même variance finie, la moyenne empirique converge en probabilité vers E(X), c’est-à-dire P(|X̄_n − E(X)| ≥ ε) tend vers 0 pour tout ε > 0 ; elle se démontre par l’inégalité de Bienaymé-Tchebychev et justifie l’approche fréquentiste. Théorème central limite : Z_n = √n(X̄_n − E(X))/σ converge en loi vers N(0, 1), donc pour n grand X̄_n est approximativement N(μ, σ²/n), quelle que soit la loi de la population. Ces deux résultats fondent l’estimation d’une moyenne et la construction des intervalles de confiance.',
+    keyConcepts: [
+      { label: 'LGN : la moyenne converge vers E(X)', keywords: ['grands nombres', 'converge', 'en probabilite', 'tend vers'] },
+      { label: 'Inégalité de Bienaymé-Tchebychev / Markov', keywords: ['tchebychev', 'bienayme', 'markov'] },
+      { label: 'TCL : loi normale centrée réduite', keywords: ['central limite', 'tcl', 'centree reduite', 'normale', 'gaussienne'] },
+      { label: 'Moyenne ≈ N(μ, σ²/n) pour n grand', keywords: ['n grand', 'grand echantillon', 'quelle que soit', 'approximativement', 'sigma2/n'] },
+    ],
+  },
+  {
+    id: 'qro-gi333-10',
+    subjectCode: 'GI 333',
+    ueId: 'ue33',
+    prompt:
+      'Comment construit-on un intervalle de confiance de niveau 1 − α pour la moyenne d’une population ? Précisez les cas (taille de l’échantillon, population gaussienne, écart-type connu ou non) et l’interprétation du niveau de confiance.',
+    modelAnswer:
+      'On estime μ par x̄. Grand échantillon (n > 30) : x̄ ± q(1 − α/2)·σ/√n si σ est connu, sinon on remplace σ par l’écart-type S de l’échantillon ; q est le quantile de la loi normale standard (1,96 pour 95 %). Petit échantillon gaussien : si σ est connu, même formule ; si σ est inconnu, on utilise l’écart-type corrigé S_c et la loi de Student à n − 1 degrés de liberté : x̄ ± t(n − 1 ; 1 − α/2)·S_c/√n. Le niveau 1 − α signifie qu’il y a une probabilité 1 − α que l’intervalle contienne la vraie moyenne : sur de nombreux échantillons, une proportion α des intervalles ne la contient pas.',
+    keyConcepts: [
+      { label: 'Estimateur x̄ ± marge', keywords: ['moyenne empirique', 'x barre', 'moyenne de l echantillon', 'on estime', 'estimateur', 'marge'] },
+      { label: 'Grand échantillon : quantile gaussien q(1−α/2)', keywords: ['grand echantillon', 'n > 30', 'n>30', '1,96', '1.96', 'quantile', 'normale standard'] },
+      { label: 'Petit échantillon gaussien σ inconnu : Student n−1', keywords: ['student', 'n-1', 'n - 1', 'degres de liberte'] },
+      { label: 'Interprétation du niveau de confiance 1 − α', keywords: ['probabilite 1', 'niveau de confiance', 'contient', 'contienne'] },
+    ],
+  },
 ];

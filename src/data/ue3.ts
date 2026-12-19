@@ -345,4 +345,459 @@ export const UE3_SUBJECTS: Subject[] = [
       },
     ],
   },
+  {
+    id: 'gi-333',
+    code: 'GI 333',
+    title: 'Statistique et Probabilité',
+    shortTitle: 'Stats & Proba',
+    ueId: 'ue33',
+    ueCode: 'UE 3',
+    credits: 3,
+    tagline: 'Statistique descriptive, calcul des probabilités, variables aléatoires, lois usuelles, théorèmes limites et estimation par intervalle de confiance (S. Bowong).',
+    objectives: [
+      'Connaître le vocabulaire de la statistique et des probabilités et reconnaître le contexte d’emploi d’une méthode.',
+      'Décrire une série (tableaux, graphiques, indicateurs de position, de dispersion et de relation) et ajuster une droite de régression.',
+      'Calculer des probabilités conditionnelles, appliquer le théorème de Bayes et manipuler les lois usuelles (binomiale, exponentielle, normale).',
+      'Estimer une moyenne, une variance ou une proportion et construire puis interpréter un intervalle de confiance.',
+    ],
+    sections: [
+      {
+        id: 'gi333-s1',
+        title: '1. Introduction, vocabulaire et démarche statistique',
+        kind: 'cours',
+        summary: 'Population, individu, échantillon, types de variables, statistique descriptive vs inférentielle et démarche en cinq étapes.',
+        blocks: [
+          {
+            kind: 'list',
+            title: 'Vocabulaire de base (Partie I)',
+            items: [
+              'La population est l’ensemble d’objets équivalents étudiés ; ses éléments sont les individus. Elle est souvent trop vaste pour être observée exhaustivement : on étudie alors un échantillon de taille n.',
+              'Une variable (ou caractère) est une caractéristique observée sur chaque individu. Qualitative : appartenance à une modalité (sexe, genre musical). Quantitative discrète : valeurs dans ℕ (nombre d’enfants). Quantitative continue : toutes les valeurs d’un intervalle de ℝ (taille, durée de vie).',
+              'La variabilité est le concept clé : des individus en apparence semblables prennent des valeurs différentes (un procédé industriel n’est jamais parfaitement constant). La statistique étudie cette variabilité pour prévoir de façon probabiliste le comportement d’individus non observés.',
+            ],
+          },
+          {
+            kind: 'table',
+            title: 'Deux familles de méthodes',
+            table: {
+              headers: ['', 'Statistique descriptive', 'Statistique inférentielle'],
+              rows: [
+                ['But', 'Résumer l’information : graphiques, indicateurs de position, de dispersion et de relation, régression', 'Prévoir et décider à partir des observations : estimation, intervalles de confiance, tests'],
+                ['Probabilités', 'Rôle mineur', 'Indispensables : modèle probabiliste et maîtrise du risque d’erreur'],
+              ],
+            },
+          },
+          {
+            kind: 'list',
+            title: 'Démarche statistique en cinq étapes',
+            items: [
+              'Recueil des données : construction d’un échantillon.',
+              'Statistique exploratoire : formulation d’hypothèses sur la nature du phénomène aléatoire.',
+              'Choix d’un modèle probabiliste, validé par un test d’adéquation.',
+              'Estimation des paramètres inconnus du modèle (construction d’estimateurs).',
+              'Prévision sur les observations futures, associée à un degré de confiance.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'gi333-s2',
+        title: '2. Tableaux statistiques et pièges d’interprétation',
+        kind: 'cours',
+        summary: 'Effectifs, fréquences, cumuls croissants et décroissants, tableaux de contingence, variations relatives et paradoxe de Simpson.',
+        blocks: [
+          {
+            kind: 'list',
+            title: 'Définitions sur une série ordonnée',
+            items: [
+              'Amplitude d’une classe : différence de ses bornes ; valeur centrale : demi-somme de ses bornes.',
+              'Effectif n_i : nombre d’individus de la classe ; effectif total N = Σ n_i ; fréquence f_i = n_i / N.',
+              'Effectif cumulé croissant : nombre d’individus ayant un caractère inférieur ou égal à celui de la classe ; cumulé décroissant : supérieur ou égal. Les fréquences cumulées se définissent de la même façon.',
+              'Un tableau de contingence croise deux variables (par exemple le sexe et la catégorie socioprofessionnelle).',
+            ],
+          },
+          {
+            kind: 'formula',
+            title: 'Fréquences et cumuls',
+            formula: 'f_i = n_i / N    ;    N = Σ n_i    ;    effectif cumulé croissant = n_1 + n_2 + … + n_i',
+          },
+          {
+            kind: 'callout',
+            title: 'Variations relatives',
+            callout: {
+              tone: 'warning',
+              text: 'Une baisse de p % suivie d’une hausse de p % ne ramène pas à la valeur de départ : x(1 − p)(1 + p) = x(1 − p²) < x. Pour p = 12 %, on perd environ 1,5 %.',
+            },
+          },
+          {
+            kind: 'list',
+            title: 'Méfiez-vous des statistiques !',
+            items: [
+              'Variation relative et variation absolue : une dette qui augmente de 15 % puis de 14 % (base 100 M€) passe de +15 M€ à +16,1 M€ ; le taux baisse mais l’augmentation absolue croît.',
+              'Effet de structure : une moyenne globale dépend des effectifs de chaque groupe. Le salaire moyen peut augmenter de 152 % alors que les ouvriers et les cadres subissent chacun une baisse de 10 %, si la proportion de cadres a fortement augmenté.',
+            ],
+          },
+          {
+            kind: 'callout',
+            title: 'Paradoxe de Simpson',
+            callout: {
+              tone: 'info',
+              text: 'Un traitement peut sembler meilleur sur l’ensemble de la population alors que l’autre l’emporte dans chaque sous-groupe. Il faut deux ingrédients : un facteur de confusion (ex. la taille des tumeurs) et une répartition non homogène de l’échantillon (la chirurgie est plus souvent choisie pour les grosses tumeurs).',
+            },
+          },
+        ],
+      },
+      {
+        id: 'gi333-s3',
+        title: '3. Représentations graphiques',
+        kind: 'cours',
+        summary: 'Camemberts, diagrammes en bâtons, histogramme (règle de Sturges), polygone des fréquences et fonction de répartition empirique.',
+        blocks: [
+          {
+            kind: 'list',
+            title: 'Choisir le graphique selon la variable',
+            items: [
+              'Variable qualitative : diagramme en camembert (aire du secteur proportionnelle à la fréquence relative de la modalité) ou diagramme polaire.',
+              'Variable discrète : diagramme en bâtons (hauteur du rectangle proportionnelle à la fréquence de la modalité).',
+              'Variable continue : histogramme. Les diagrammes en bâtons n’ont aucun intérêt car les valeurs sont presque toutes distinctes (effectifs égaux à 1) ; on regroupe donc les observations proches en classes.',
+            ],
+          },
+          {
+            kind: 'formula',
+            title: 'Construction d’un histogramme',
+            formula: 'k ≈ 1 + log₂(n) (règle de Sturges)    ;    h = (a_k − a_0) / k    ;    hauteur du i-ème rectangle = n_i / (n · h_i)',
+          },
+          {
+            kind: 'text',
+            title: 'Bornes et aires',
+            body: 'On choisit a_0 légèrement en dessous du minimum et a_k légèrement au-dessus du maximum (marge de 2,5 % de l’étendue). L’histogramme est constitué de rectangles dont les bases sont les classes et dont les aires sont égales aux fréquences de ces classes. Avec des classes de même effectif, les hauteurs diffèrent si les largeurs diffèrent : c’est l’aire, non la hauteur, qui représente la fréquence.',
+          },
+          {
+            kind: 'text',
+            title: 'Polygone et fonction de répartition empirique',
+            body: 'Le polygone des fréquences relie les sommets de l’histogramme. La fonction de répartition empirique cumule les fréquences : elle est croissante, en escalier pour une série discrète, et permet de lire graphiquement médiane et quartiles.',
+          },
+        ],
+      },
+      {
+        id: 'gi333-s4',
+        title: '4. Indicateurs de localisation et de dispersion',
+        kind: 'cours',
+        summary: 'Moyenne, médiane, mode, quantiles, étendue, écart moyen, variance, écart-type, coefficient de variation et boîte à moustaches.',
+        blocks: [
+          {
+            kind: 'list',
+            title: 'Indicateurs de position (tendance centrale)',
+            items: [
+              'Moyenne empirique : x̄ = (1/n) Σ x_i ; pour une série regroupée en classes, on utilise les centres de classes.',
+              'Médiane : valeur qui partage la série ordonnée en deux parties de même effectif ; pour une série en classes, on la lit sur le graphique des effectifs cumulés ou on l’obtient par interpolation linéaire (Thalès, équation de droite).',
+              'Mode : valeur (ou classe) la plus fréquente.',
+              'Quantiles empiriques : valeurs partageant l’échantillon ordonné en parties de même effectif ; les quartiles Q1, Q2 (= médiane) et Q3 en sont l’exemple le plus courant.',
+            ],
+          },
+          {
+            kind: 'callout',
+            title: 'Pourquoi ne pas s’arrêter à la position ?',
+            callout: {
+              tone: 'info',
+              text: 'Les séries {2, 3, 4}, {0, 2, 3, 4, 6} et {3} ont toutes pour moyenne 3 et pour médiane 3 : les indicateurs de position ne les distinguent pas. Il faut des indicateurs de dispersion.',
+            },
+          },
+          {
+            kind: 'table',
+            title: 'Indicateurs de dispersion',
+            table: {
+              headers: ['Indicateur', 'Formule', 'À retenir'],
+              rows: [
+                ['Étendue', 'max − min', 'Différence des valeurs extrêmes'],
+                ['Écart moyen', 'E_m = (1/n) Σ |x_i − x̄|', 'Série {2, 0, 6, 3, −1} : x̄ = 2 et E_m = 2'],
+                ['Variance', 'σ² = (1/n) Σ (x_i − x̄)² = (1/n) Σ x_i² − x̄²', 'Toujours positive ; même série : σ² = 30/5 = 6'],
+                ['Écart-type', 'σ = √σ²', 'Plus il est faible, plus les valeurs sont groupées autour de la moyenne'],
+                ['Coefficient de variation', 'CV = σ / x̄', 'Sans dimension, souvent en % : dispersion relative'],
+              ],
+            },
+          },
+          {
+            kind: 'formula',
+            title: 'Effet d’une transformation affine',
+            formula: 'var(aX + b) = a² · var(X)    ;    σ(aX + b) = |a| · σ(X)',
+          },
+          {
+            kind: 'list',
+            title: 'Compléments',
+            items: [
+              'Le critère d’erreur choisi détermine l’indicateur : l’écart quadratique moyen est minimal pour c = x̄, l’écart absolu pour c = médiane, l’écart sup pour c = (x_min + x_max)/2.',
+              'La boîte à moustaches (Tukey) résume minimum, Q1, médiane, Q3 et maximum : 25 % des données par tranche, 50 % dans la boîte ; elle permet de comparer plusieurs séries d’un coup d’œil.',
+              'Sous R, var(x) renvoie la variance sans biais (division par n − 1), et non la variance empirique (division par n).',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'gi333-s5',
+        title: '5. Corrélation, causalité et régression linéaire',
+        kind: 'cours',
+        summary: 'Covariance, coefficient de corrélation, droite des moindres carrés et distinction entre corrélation et causalité.',
+        blocks: [
+          {
+            kind: 'formula',
+            title: 'Relation entre deux variables',
+            formula: 'cov(x, y) = (1/n) Σ x_i y_i − x̄ · ȳ    ;    r = cov(x, y) / (σ_x · σ_y)',
+          },
+          {
+            kind: 'formula',
+            title: 'Droite de régression de y en x',
+            formula: 'ŷ = β₁ x + β₀    avec    β₁ = cov(x, y) / σ_x²    et    β₀ = ȳ − β₁ · x̄',
+          },
+          {
+            kind: 'text',
+            title: 'Principe des moindres carrés',
+            body: 'On cherche la droite la plus proche du nuage de points, c’est-à-dire celle qui minimise l’erreur quadratique moyenne (1/n) Σ (y_i − ŷ_i)². Exemple du cours : x̄ = 2,5, ȳ = 2,25 et cov(x, y) = 0,625 donnent y = 0,5x + 1 ; l’écart quadratique moyen vaut 2,875 et r est trop éloigné de 1 : le modèle linéaire n’est pas satisfaisant.',
+          },
+          {
+            kind: 'callout',
+            title: 'Corrélation n’est pas causalité',
+            callout: {
+              tone: 'warning',
+              text: 'Si X et Y sont corrélés, il se peut que Y cause X, que X et Y aient une cause commune Z, ou que le lien soit purement accidentel. Conclure « X cause Y » est l’erreur « cum hoc ergo propter hoc ».',
+            },
+          },
+        ],
+      },
+      {
+        id: 'gi333-s6',
+        title: '6. Probabilités : modélisation, conditionnement, indépendance et Bayes',
+        kind: 'cours',
+        summary: 'Espace probabilisé, propriétés des probabilités, probabilité conditionnelle, indépendance, théorème de Bayes et erreurs de raisonnement.',
+        blocks: [
+          {
+            kind: 'list',
+            title: 'Modéliser une expérience aléatoire',
+            items: [
+              'Choix de l’univers Ω (résultats possibles) et d’une tribu A d’événements (contient Ω et ∅, stable par complémentaire et par réunion finie ou dénombrable).',
+              'Choix de la loi de probabilité P : A → [0, 1], additive sur les événements incompatibles. Le triplet (Ω, A, P) est l’espace probabilisé.',
+              'Le choix de l’univers conditionne le calcul. Pour deux dés non pipés, « somme égale à 4 » : avec Ω₁ = 36 couples équiprobables, P = 3/36 = 1/12 ; avec Ω₂ = {2, …, 12}, les issues ne sont plus équiprobables (P({4}) = 3/36).',
+              'Une probabilité s’interprète de façon fréquentiste (fréquence limite) ou subjectiviste (degré de croyance) ; l’axiomatisation de Kolmogorov (1933) s’affranchit de ce débat.',
+            ],
+          },
+          {
+            kind: 'formula',
+            title: 'Propriétés découlant des axiomes',
+            formula: 'P(Ā) = 1 − P(A)    ;    A ⊂ B ⇒ P(A) ≤ P(B)    ;    P(A ∪ B) = P(A) + P(B) − P(A ∩ B)',
+          },
+          {
+            kind: 'formula',
+            title: 'Probabilité conditionnelle',
+            formula: 'P(A | B) = P(A ∩ B) / P(B)    ;    P(A ∩ B) = P(A | B) · P(B) = P(B | A) · P(A)',
+          },
+          {
+            kind: 'text',
+            title: 'Indépendance',
+            body: 'A est indépendant de B si P(A | B) = P(A), ce qui équivaut à P(A ∩ B) = P(A) · P(B). Exemple : deux lancers de dé, A = « premier lancer pair » et B = « second lancer pair » : P(A ∩ B) = 9/36 = 1/4 = P(A) P(B), donc indépendants. Contre-exemple : deux lancers de pièce, A = « deux piles » et B = « au moins un pile » : P(A ∩ B) = 1/4 ≠ (1/4)(3/4).',
+          },
+          {
+            kind: 'formula',
+            title: 'Théorème de Bayes',
+            formula: 'P(A | B) = P(B | A) · P(A) / P(B)    avec    P(B) = P(B | A) · P(A) + P(B | Ā) · P(Ā)',
+          },
+          {
+            kind: 'table',
+            title: 'Exemple : test de dépistage',
+            table: {
+              headers: ['Donnée', 'Valeur'],
+              rows: [
+                ['Prévalence P(H)', '0,1 % (H = « être malade »)'],
+                ['Test positif si malade P(O | H)', '90 %'],
+                ['Test négatif si sain', '97 %, donc P(O | Ā) = 3 %'],
+                ['P(O)', '0,9 × 0,001 + 0,03 × 0,999 = 0,03087'],
+                ['P(H | O)', '0,9 × 0,001 / 0,03087 ≈ 2,9 %'],
+              ],
+            },
+          },
+          {
+            kind: 'list',
+            title: 'Erreurs de raisonnement à éviter',
+            items: [
+              'Confondre P(A | B) et P(B | A) : « malade sachant positif » n’est pas « positif sachant malade ».',
+              'Négliger le taux de base : la fiabilité d’un test ne suffit pas, il faut tenir compte de la probabilité a priori.',
+              'Oublier les faux positifs et les faux négatifs lors de l’évaluation d’un test.',
+              'Une affirmation extraordinaire requiert une preuve extraordinaire : avec une croyance a priori très faible, il faut une preuve très fiable pour dépasser 50 %.',
+            ],
+          },
+          {
+            kind: 'callout',
+            title: 'Bayes comme modèle d’apprentissage',
+            callout: {
+              tone: 'tip',
+              text: 'P(H | O) = P(O | H) · P(H) / P(O) : la probabilité a posteriori résulte de la probabilité a priori corrigée par la vraisemblance des observations. Exemple du jeu des trois portes : après l’ouverture d’une porte sans voiture par le présentateur, changer de choix donne 2/3 de chances de gagner.',
+            },
+          },
+        ],
+      },
+      {
+        id: 'gi333-s7',
+        title: '7. Variables aléatoires, espérance et variance',
+        kind: 'cours',
+        summary: 'Variables discrètes et continues, loi, fonction de répartition, densité, espérance, variance, covariance, quantiles.',
+        blocks: [
+          {
+            kind: 'list',
+            title: 'Variable aléatoire, loi et répartition',
+            items: [
+              'Une variable aléatoire X est une fonction X : Ω → ℝ qui associe un nombre à chaque issue. Elle est discrète (valeurs isolées) ou continue (valeurs dans un intervalle).',
+              'Variable discrète : loi k ↦ P(X = k) ; fonction de répartition F(x) = P(X ≤ x) = Σ P(X = x_k), constante par morceaux. Exemple : pour la somme de deux dés, P(X = k) vaut 1/36, 2/36, …, 6/36 (k = 7), …, 1/36.',
+              'Variable continue : densité f ≥ 0 d’aire totale 1 ; P(a ≤ X ≤ b) = F(b) − F(a) = ∫ f(t) dt entre a et b (aire sous la courbe) ; P(X > b) = 1 − F(b).',
+              'La variable centrée réduite Y = (X − E(X)) / σ vérifie E(Y) = 0 et V(Y) = 1. La médiane est la valeur du milieu de la fonction de répartition (égale à l’espérance si la loi est symétrique), le mode est la valeur la plus probable, et le quantile d’ordre p est F⁻¹(p).',
+            ],
+          },
+          {
+            kind: 'formula',
+            title: 'Espérance',
+            formula: 'E(X) = Σ x_i · P(X = x_i)  (discrète)    ;    E(X) = ∫ x · f(x) dx  (continue)    ;    E(X + Y) = E(X) + E(Y)',
+          },
+          {
+            kind: 'formula',
+            title: 'Variance et covariance',
+            formula: 'V(X) = E[(X − E(X))²] = E(X²) − E(X)²    ;    V(X + Y) = V(X) + V(Y) + 2 cov(X, Y)',
+          },
+          {
+            kind: 'callout',
+            title: 'Variables indépendantes',
+            callout: {
+              tone: 'tip',
+              text: 'Si X et Y sont indépendantes : E(XY) = E(X) E(Y) et V(X + Y) = V(X) + V(Y). L’additivité de l’espérance, elle, ne demande aucune hypothèse.',
+            },
+          },
+        ],
+      },
+      {
+        id: 'gi333-s8',
+        title: '8. Lois usuelles',
+        kind: 'cours',
+        summary: 'Uniformes, Bernoulli, binomiale, géométrique, Poisson, exponentielle et loi normale avec leurs paramètres.',
+        blocks: [
+          {
+            kind: 'table',
+            title: 'Principales lois',
+            table: {
+              headers: ['Loi', 'Situation modélisée', 'Espérance', 'Variance'],
+              rows: [
+                ['Uniforme discrète U[a, b]', 'Chaque valeur de {a, …, b} est équiprobable (le loto)', '(a + b) / 2', '((b − a + 1)² − 1) / 12'],
+                ['Uniforme continue U[a, b]', 'Densité constante 1/(b − a) sur [a, b]', '(a + b) / 2', '(b − a)² / 12'],
+                ['Bernoulli B(p)', 'Une épreuve : succès (probabilité p) ou échec (1 − p)', 'p', 'p(1 − p)'],
+                ['Binomiale B(n, p)', 'Nombre de succès sur n épreuves de Bernoulli indépendantes : P(X = k) = C(n, k) p^k (1 − p)^(n − k)', 'np', 'np(1 − p)'],
+                ['Géométrique G(p)', 'Rang du premier succès : P(X = k) = (1 − p)^(k − 1) p', '1/p', '(1 − p)/p²'],
+                ['Poisson P(λ)', 'Nombre d’éléments dans une file d’attente', 'λ', 'λ'],
+                ['Exponentielle E(λ)', 'Durée de vie d’un composant, temps entre deux appels : f(x) = λ e^(−λx) pour x ≥ 0', '1/λ', '1/λ²'],
+                ['Normale N(μ, σ²)', 'Phénomènes issus de nombreux événements aléatoires', 'μ', 'σ²'],
+              ],
+            },
+          },
+          {
+            kind: 'list',
+            title: 'La loi normale (gaussienne)',
+            items: [
+              'Deux paramètres : μ (position) et σ (dispersion). La loi est standard si μ = 0 et σ = 1.',
+              'Si X ~ N(μ, σ²), alors (X − μ)/σ ~ N(0, 1) : on se ramène à la table de la loi standard. Exemple : si X ~ N(4, 2²), P(X < 6,5) = P(Y < 1,25) = 0,8943.',
+              'Symétrie : F(−x) = 1 − F(x) et P(−x < Z < x) = 2F(x) − 1. Avec F(1,96) = 0,975, on a P(−1,96 < Z < 1,96) = 0,95.',
+              'Stabilité : une combinaison linéaire de normales indépendantes est normale, a X₁ + b X₂ ~ N(aμ₁ + bμ₂, a²σ₁² + b²σ₂²).',
+            ],
+          },
+          {
+            kind: 'callout',
+            title: 'Exemple : choisir entre deux avions',
+            callout: {
+              tone: 'info',
+              text: 'Un avion à 4 moteurs arrive si moins de 2 pannes (X ~ B(4, p)), un avion à 2 moteurs si aucune panne (Y ~ B(2, p)). L’avion à 4 moteurs est préférable si P(X ≤ 1) ≥ P(Y = 0), soit p ≤ 2/3.',
+            },
+          },
+        ],
+      },
+      {
+        id: 'gi333-s9',
+        title: '9. Théorèmes limites : loi des grands nombres et théorème central limite',
+        kind: 'cours',
+        summary: 'Inégalités de Markov et de Bienaymé-Tchebychev, loi faible des grands nombres et théorème central limite.',
+        blocks: [
+          {
+            kind: 'formula',
+            title: 'Inégalités',
+            formula: 'Markov : P(Z ≥ a) ≤ E(Z) / a  (Z ≥ 0, a > 0)    ;    Bienaymé-Tchebychev : P(|X − E(X)| ≥ a) ≤ V(X) / a²',
+          },
+          {
+            kind: 'text',
+            title: 'Loi faible des grands nombres',
+            body: 'Pour une suite de variables non corrélées de même espérance E(X) et de même variance finie, la moyenne empirique converge en probabilité vers E(X) : pour tout ε > 0, P(|X̄_n − E(X)| ≥ ε) tend vers 0 quand n tend vers l’infini. On l’obtient en appliquant Bienaymé-Tchebychev à X̄_n, dont la variance vaut V(X)/n. Ce résultat justifie a posteriori l’interprétation fréquentiste des probabilités.',
+          },
+          {
+            kind: 'text',
+            title: 'Théorème central limite',
+            body: 'La variable Z_n = √n (X̄_n − E(X)) / σ est d’espérance nulle et de variance 1, et converge en loi vers la loi normale centrée réduite N(0, 1). Ainsi, pour n grand, X̄_n est approchée par une loi N(μ, σ²/n), quelle que soit la loi de la population.',
+          },
+        ],
+      },
+      {
+        id: 'gi333-s10',
+        title: '10. Estimation ponctuelle et intervalles de confiance',
+        kind: 'cours',
+        summary: 'Échantillonnage, estimateurs d’une moyenne, d’une variance et d’une proportion, erreur d’estimation et intervalles de confiance.',
+        blocks: [
+          {
+            kind: 'list',
+            title: 'Échantillon et erreur d’estimation',
+            items: [
+              'Un échantillon aléatoire de taille n vérifie deux conditions : les individus sont tirés dans la même population et de façon indépendante.',
+              'Erreur absolue EA = |estimation − vraie valeur| ; erreur relative ER = EA / |vraie valeur|. Les valeurs calculées sur l’échantillon ne coïncident pas exactement avec celles de la population (erreur d’échantillonnage).',
+              'L’estimateur X̄ de la moyenne est lui-même une variable aléatoire : E(X̄) = μ (la moyenne ne dépend pas de n) et son écart-type σ/√n décroît vers 0 quand n augmente.',
+              'Si la population est gaussienne, X̄ est gaussienne pour tout n. Sinon, pour n > 30 environ, le théorème central limite donne une loi approximativement N(μ, σ²/n).',
+            ],
+          },
+          {
+            kind: 'table',
+            title: 'Intervalle de confiance de la moyenne (niveau 1 − α)',
+            table: {
+              headers: ['Situation', 'Intervalle'],
+              rows: [
+                ['Grand échantillon (n > 30), σ connu', 'x̄ ± q(1 − α/2) · σ/√n'],
+                ['Grand échantillon (n > 30), σ inconnu', 'x̄ ± q(1 − α/2) · S/√n'],
+                ['Échantillon gaussien, σ connu (tout n)', 'x̄ ± q(1 − α/2) · σ/√n'],
+                ['Petit échantillon gaussien, σ inconnu', 'x̄ ± t(n − 1 ; 1 − α/2) · S_c/√n (loi de Student à n − 1 degrés de liberté)'],
+              ],
+            },
+          },
+          {
+            kind: 'text',
+            title: 'Interprétation du niveau de confiance',
+            body: 'q(β) est le quantile d’ordre β de la loi normale standard (q(0,975) = 1,96) et t(ν ; β) celui de la loi de Student à ν degrés de liberté. Avec une probabilité 1 − α, l’intervalle construit contient la moyenne de la population, et X̄ génère une erreur absolue inférieure à la demi-largeur de l’intervalle. Sur 10 intervalles à 95 % tirés d’échantillons différents, il est normal qu’environ 1 sur 20 ne contienne pas la vraie valeur.',
+          },
+          {
+            kind: 'list',
+            title: 'Variance et proportion',
+            items: [
+              'La variance de l’échantillon S² = (1/n) Σ (x_i − x̄)² est un estimateur biaisé : E(S²) = ((n − 1)/n) σ². On le corrige par S_c² = (1/(n − 1)) Σ (x_i − x̄)², sans biais.',
+              'Pour une population gaussienne, (n − 1) S_c² / σ² suit une loi du χ² à n − 1 degrés de liberté, ce qui donne l’intervalle [(n − 1) S_c² / k(n − 1 ; 1 − α/2) ; (n − 1) S_c² / k(n − 1 ; α/2)].',
+              'Proportion : p̂ est la fréquence observée de la modalité 1 ; E(p̂) = p et son écart-type vaut √(p(1 − p)/n). Si n p̂ > 5 et n(1 − p̂) > 5, l’intervalle de confiance est p̂ ± q(1 − α/2) · √(p̂(1 − p̂)/n).',
+            ],
+          },
+          {
+            kind: 'callout',
+            title: 'Exemple du cours (n = 30)',
+            callout: {
+              tone: 'tip',
+              text: 'Salaires gaussiens, σ inconnu : S_c = 4161,12 et t(29 ; 0,975) = 2,04, donc l’erreur est inférieure à 2,04 × 4161,1/√30 ≈ 1553,78 avec une probabilité de 95 %. Proportion p̂ = 0,7 : l’erreur est inférieure à 1,96 × √(0,3 × 0,7)/√30 ≈ 0,16 à 95 %.',
+            },
+          },
+          {
+            kind: 'list',
+            title: 'Démarche à suivre',
+            items: [
+              'Constituer un échantillon de taille n, relever les observations et calculer l’estimateur du paramètre.',
+              'Se demander si l’échantillon est grand (n > 30) et si la population est gaussienne.',
+              'Fixer le niveau de confiance 1 − α puis calculer l’erreur d’estimation ou l’intervalle de confiance.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
 ];
