@@ -16,6 +16,7 @@ import { QCM_UE3 } from './qcm_ue3';
 import { QRO_UE1 } from './qro_ue1';
 import { QRO_UE2 } from './qro_ue2';
 import { QRO_UE3 } from './qro_ue3';
+import { mixQuizOptions } from '../utils/mixQuizOptions';
 import { STARTER_EXERCISES } from './starterExercises';
 
 export const UES: UE[] = [
@@ -64,7 +65,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   ...QCM_UE1,
   ...QCM_UE2,
   ...QCM_UE3,
-];
+].map(mixQuizOptions);
 
 export const QRO_QUESTIONS: QroQuestion[] = [
   ...QRO_UE1,
