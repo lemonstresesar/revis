@@ -7,9 +7,14 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI 312',
     ueId: 'ue33',
     session: 'LES DEUX',
-    prompt: 'Dans une équipe projet, quel rôle assure principalement la conservation des informations, la rédaction des comptes rendus et la traçabilité des décisions ?',
-    options: ['Le leader', 'Le scribe', 'L’expert technique', 'Le client final'],
-    correctIndex: 1,
+    prompt: 'Quel membre prend en charge les comptes rendus formels et la conservation des traces écrites ?',
+    options: [
+      "Le coordinateur organise le travail et son suivi.",
+      "Le leader fixe la direction et mobilise l’équipe.",
+      "Le scribe documente les échanges et trace les décisions.",
+      "L’expert apporte ses compétences techniques au projet."
+    ],
+    correctIndex: 2,
     explanation: 'Le cours identifie quatre rôles clés : leader (direction, mobilisation), coordinateur (organisation, suivi), expert (compétences techniques) et scribe (documentation, traçabilité).',
   },
   {
@@ -17,14 +22,14 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI 312',
     ueId: 'ue33',
     session: 'LES DEUX',
-    prompt: 'Dans le cycle de vie d’une équipe, comment doit être interprétée la deuxième phase marquée par des tensions et divergences d’opinions ?',
+    prompt: 'Quelle interprétation convient lorsque des désaccords apparaissent au cours de l’évolution d’un collectif ?',
     options: [
-      'Comme la preuve définitive que le projet doit être immédiatement abandonné.',
-      'Comme une étape normale permettant de clarifier les règles et modes de fonctionnement du groupe.',
-      'Comme la phase finale de dissolution de l’équipe.',
-      'Comme une phase réservée exclusivement aux projets individuels.',
+      "Une étape habituelle où le groupe clarifie ses règles de travail.",
+      "Un signe que l’équipe doit nécessairement arrêter le projet.",
+      "La phase où l’équipe a déjà atteint sa pleine performance.",
+      "Une période réservée aux projets menés individuellement."
     ],
-    correctIndex: 1,
+    correctIndex: 0,
     explanation: 'Les quatre phases sont : formation, tensions/confrontation, normalisation et performance (puis éventuellement dissolution). La phase de tensions est normale et constructive si elle est accompagnée.',
   },
   {
@@ -32,14 +37,14 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI 312',
     ueId: 'ue33',
     session: 'SN',
-    prompt: 'Quelle direction de communication permet aux collaborateurs de faire remonter leurs résultats, besoins et difficultés terrain vers la hiérarchie ?',
+    prompt: 'Quelle orientation décrit les messages envoyés depuis les salariés vers leur encadrement ?',
     options: [
-      'La communication descendante',
-      'La communication ascendante',
-      'La communication horizontale',
-      'La communication unilatérale',
+      "La communication descendante transmet les consignes aux équipes.",
+      "La communication horizontale relie des collègues ou services pairs.",
+      "La communication transversale relie plusieurs niveaux et services.",
+      "La communication ascendante transmet les retours du terrain aux responsables."
     ],
-    correctIndex: 1,
+    correctIndex: 3,
     explanation: 'La communication descendante va de la hiérarchie vers les équipes (consignes, objectifs), l’ascendante remonte du terrain vers les responsables, et l’horizontale relie des pairs ou services.',
   },
   {
@@ -49,10 +54,10 @@ export const QCM_UE3: QuizQuestion[] = [
     session: 'LES DEUX',
     prompt: 'Quelle attitude définit correctement la reformulation en communication professionnelle ?',
     options: [
-      'Répéter mot pour mot la phrase de l’interlocuteur sans la modifier.',
-      'Reprendre le sens du message avec ses propres mots, de manière claire et neutre, pour vérifier sa compréhension.',
-      'Imposer immédiatement son propre avis avant que l’autre ait fini de parler.',
-      'Introduire un jugement personnel pour démontrer son désaccord.',
+      "Redire exactement les mêmes mots sans vérifier le sens compris.",
+      "Restituer le sens avec ses propres mots, sans jugement, puis vérifier.",
+      "Donner son avis avant d’avoir clarifié le propos de l’interlocuteur.",
+      "Résumer le message en y ajoutant une interprétation personnelle."
     ],
     correctIndex: 1,
     explanation: 'La reformulation restitue fidèlement le sens des propos sans déformation ni jugement afin de prévenir les malentendus et sécuriser les décisions.',
@@ -64,12 +69,12 @@ export const QCM_UE3: QuizQuestion[] = [
     session: 'LES DEUX',
     prompt: 'Sur quoi doit s’appuyer un feedback professionnel constructif selon le cours GI 312 ?',
     options: [
-      'Sur des jugements globaux portant sur la personnalité de la personne.',
-      'Sur des faits observables, leurs conséquences et des pistes concrètes d’amélioration.',
-      'Sur des critiques formulées devant un public hostile pour mettre la pression.',
-      'Sur des rumeurs transmises anonymement.',
+      "Des appréciations générales sur le caractère de la personne.",
+      "Des impressions rapportées par des collègues non identifiés.",
+      "Des faits observables, leurs effets et des pistes d’amélioration.",
+      "Des critiques publiques destinées à corriger rapidement le comportement."
     ],
-    correctIndex: 1,
+    correctIndex: 2,
     explanation: 'Un feedback utile décrit des faits précis et observables (ex. débit trop rapide sur l’introduction) plutôt que de qualifier la personnalité de l’orateur.',
   },
   {
@@ -79,12 +84,12 @@ export const QCM_UE3: QuizQuestion[] = [
     session: 'LES DEUX',
     prompt: 'Dans la méthode DESC utilisée pour gérer un conflit de manière assertive, que signifie l’acronyme ?',
     options: [
-      'Décider, Écouter, Sanctionner, Clôturer.',
-      'Décrire, Exprimer, Spécifier, Conclure.',
-      'Douter, Éviter, Supposer, Contester.',
-      'Diagnostiquer, Externaliser, Simplifier, Comparer.',
+      "Décrire, Exprimer, Spécifier, Conclure.",
+      "Décider, Évaluer, Sanctionner, Clôturer.",
+      "Distinguer, Expliquer, Séparer, Comparer.",
+      "Diagnostiquer, Écouter, Soutenir, Céder."
     ],
-    correctIndex: 1,
+    correctIndex: 0,
     explanation: 'DESC suit 4 étapes : Décrire objectivement les faits, Exprimer les conséquences/ressenti, Spécifier le changement attendu et Conclure sur les bénéfices communs.',
   },
   {
@@ -92,14 +97,14 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI 312',
     ueId: 'ue33',
     session: 'SN',
-    prompt: 'Quelle différence distingue la médiation de l’arbitrage dans la résolution d’un conflit ?',
+    prompt: 'Qu’est-ce qui distingue ces modes de résolution d’un différend ?',
     options: [
-      'En médiation, un tiers neutre facilite le dialogue ; en arbitrage, une personne disposant de l’autorité tranche et impose une décision.',
-      'La médiation interdit toute écoute active des parties.',
-      'L’arbitrage consiste à ignorer le conflit jusqu’à la fin du projet.',
-      'Les deux méthodes produisent systématiquement un compromis sans accord.',
+      "La médiation impose un verdict ; l’arbitrage facilite un échange.",
+      "Les deux démarches suspendent la discussion jusqu’à l’accord spontané.",
+      "La médiation et l’arbitrage imposent toujours un compromis identique.",
+      "La médiation facilite le dialogue ; l’arbitrage conduit à une décision du tiers."
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     explanation: 'La discussion directe, la négociation, la médiation (tiers facilitateur) et l’arbitrage (tiers décideur) répondent à des niveaux différents de blocage.',
   },
   {
@@ -107,12 +112,12 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI 312',
     ueId: 'ue33',
     session: 'LES DEUX',
-    prompt: 'Quelle pratique de gestion des versions documentaires est explicitement recommandée dans le cours ?',
+    prompt: 'Quel procédé rend les fichiers de travail simples à distinguer ?',
     options: [
-      'Multiplier les fichiers appelés « final », « final2 » et « dernière_version ».',
-      'Adopter une convention explicite indiquant le document, la date ou le numéro de version et le statut.',
-      'Écraser définitivement le travail des autres sans historique.',
-      'Envoyer systématiquement des pièces jointes différentes à chaque membre.',
+      "Créer un nom distinct à chaque envoi sans conserver les versions précédentes.",
+      "Nommer le document avec une date ou version et un statut convenus.",
+      "Remplacer la copie partagée à chaque modification sans garder d’historique.",
+      "Confier à chaque membre une convention de nommage indépendante."
     ],
     correctIndex: 1,
     explanation: 'Une convention de nommage claire couplée à l’historique de version évite les doublons, les confusions de version et préserve la traçabilité.',
@@ -122,14 +127,14 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI 312',
     ueId: 'ue33',
     session: 'LES DEUX',
-    prompt: 'Que doit contenir en priorité la partie « suivi » d’un compte rendu de réunion efficace ?',
+    prompt: 'Quel élément facilite le contrôle des tâches décidées après une séance de travail ?',
     options: [
-      'La retranscription mot à mot de toutes les plaisanteries et digressions.',
-      'Pour chaque action : l’action attendue, la personne responsable, l’échéance et le statut.',
-      'Uniquement la signature du directeur général.',
-      'La liste des réunions passées depuis dix ans.',
+      "Un relevé détaillé des échanges, y compris les digressions informelles.",
+      "Les thèmes proposés pour la prochaine réunion et leur ordre de passage.",
+      "Chaque action, son responsable, son échéance et son état d’avancement.",
+      "La liste des participants et le rappel de toutes les réunions antérieures."
     ],
-    correctIndex: 1,
+    correctIndex: 2,
     explanation: 'Le compte rendu doit rester fidèle et synthétique en associant systématiquement chaque action décidée à un responsable et une échéance précise.',
   },
   {
@@ -139,12 +144,12 @@ export const QCM_UE3: QuizQuestion[] = [
     session: 'RAT',
     prompt: 'Dans la conception de slides professionnelles, que signifie le principe « Less is More » ?',
     options: [
-      'Supprimer absolument toutes les informations utiles pour laisser des diapositives vides.',
-      'Conserver uniquement les éléments essentiels à la compréhension afin d’éviter la surcharge cognitive et soutenir le discours oral.',
-      'Remplir chaque diapositive avec l’intégralité du script à lire mot à mot.',
-      'Utiliser au moins dix polices différentes sur une même diapositive.',
+      "Garder les éléments essentiels et laisser la présentation orale développer.",
+      "Supprimer les repères visuels afin de ne conserver que des pages blanches.",
+      "Afficher le texte intégral du discours pour éviter toute explication orale.",
+      "Multiplier les polices et les couleurs pour distinguer chaque information."
     ],
-    correctIndex: 1,
+    correctIndex: 0,
     explanation: '« Less is More » cherche le meilleur équilibre entre densité d’information et lisibilité : une slide soutient le discours, elle ne remplace pas un rapport écrit.',
   },
   {
@@ -154,12 +159,12 @@ export const QCM_UE3: QuizQuestion[] = [
     session: 'LES DEUX',
     prompt: 'Quelle progression narrative recommande le cours pour structurer un récit technique (storytelling professionnel) ?',
     options: [
-      'Conclusion → Détails de syntaxe → Problème → Introduction.',
-      'Problème → Solution → Bénéfices.',
-      'Liste de caractéristiques techniques → Salutations → Silence.',
-      'Historique de l’orateur → Anecdotes fictives sans preuve.',
+      "Contexte historique → détails techniques → salutations finales.",
+      "Bénéfices → parcours du projet → problème rencontré.",
+      "Caractéristiques → biographies → conclusions sans lien entre elles.",
+      "Problème → solution proposée → bénéfices concrets."
     ],
-    correctIndex: 1,
+    correctIndex: 3,
     explanation: 'Un récit technique efficace donne d’abord du sens au problème et à ses conséquences, présente ensuite la solution adaptée puis démontre les bénéfices concrets.',
   },
   {
@@ -167,14 +172,14 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI 312',
     ueId: 'ue33',
     session: 'SN',
-    prompt: 'Quelle structure méthodique aide à répondre clairement à une question du public lors d’une soutenance ?',
+    prompt: 'Comment organiser une intervention orale lorsqu’un auditoire demande une précision ?',
     options: [
-      'Réponse directe → Justification → Illustration/exemple → Conclusion.',
-      'Long détour historique → Contre-question agressive → Fin.',
-      'Lecture complète des diapositives précédentes.',
-      'Inventer une donnée chiffrée pour ne jamais admettre de limite.',
+      "Illustration → réponse directe → conclusion → justification.",
+      "Réponse directe → justification → exemple → conclusion.",
+      "Contexte détaillé → réponse différée → nouvelle question au jury.",
+      "Conclusion → lecture des diapositives → justification sans réponse."
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     explanation: 'La logique « réponse, justification, illustration, conclusion » reste concise, pertinente et rassure le jury ; en cas d’information manquante, il faut le reconnaître honnêtement.',
   },
   {
@@ -182,14 +187,14 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI 312',
     ueId: 'ue33',
     session: 'LES DEUX',
-    prompt: 'En prise de parole orale, quel est le rôle positif d’un silence maîtrisé ?',
+    prompt: 'Quel effet produit un temps d’arrêt volontaire dans un discours ?',
     options: [
-      'Il prouve systématiquement que l’orateur a oublié son texte.',
-      'Il permet de respirer, de laisser le temps au public d’assimiler une idée et de mettre en valeur un message essentiel.',
-      'Il sert à punir les membres silencieux de l’auditoire.',
-      'Il doit être remplacé à tout prix par des tics verbaux (« donc », « euh »).',
+      "Un silence remplace les transitions et évite de structurer le propos.",
+      "Une pause signale toujours que l’orateur a oublié la suite de son texte.",
+      "Une pause aide à respirer, à laisser réfléchir et à souligner une idée.",
+      "Un silence prolongé sert à sanctionner les personnes qui ne répondent pas."
     ],
-    correctIndex: 1,
+    correctIndex: 2,
     explanation: 'Une pause placée avant un résultat clé ou après une question transmet assurance et contrôle tout en aidant l’auditoire à suivre le raisonnement.',
   },
 
@@ -201,12 +206,12 @@ export const QCM_UE3: QuizQuestion[] = [
     session: 'LES DEUX',
     prompt: 'Quelle distinction fondamentale établit le cours entre un « besoin » et un « problème » ?',
     options: [
-      'Il n’existe aucune différence entre les deux notions.',
-      'Le besoin représente ce que l’utilisateur cherche à obtenir, tandis que le problème représente ce qui limite ou empêche la satisfaction de ce besoin.',
-      'Le besoin concerne uniquement les entreprises industrielles et le problème uniquement les étudiants.',
-      'Le problème est toujours postérieur à la création de la société.',
+      "Le besoin est ce que l’utilisateur cherche ; le problème freine sa satisfaction.",
+      "Le besoin décrit une difficulté ; le problème désigne le résultat attendu.",
+      "Le besoin et le problème sont deux mots pour une même notion.",
+      "Le besoin apparaît après la création ; le problème concerne seulement la vente."
     ],
-    correctIndex: 1,
+    correctIndex: 0,
     explanation: 'Partir du besoin et du problème réel (plutôt que de sa solution préférée) permet d’identifier une véritable opportunité entrepreneuriale créatrice de valeur.',
   },
   {
@@ -216,12 +221,12 @@ export const QCM_UE3: QuizQuestion[] = [
     session: 'LES DEUX',
     prompt: 'À quoi sert la méthode des « 5 Pourquoi » présentée dans l’identification des besoins non satisfaits ?',
     options: [
-      'À fixer le capital social d’une SARL.',
-      'À remonter au-delà du problème apparent pour identifier sa cause profonde.',
-      'À rédiger la table des matières du business plan.',
-      'À calculer le chiffre d’affaires mensuel prévisionnel.',
+      "À estimer les ventes en partant du chiffre d’affaires visé.",
+      "À rédiger les statuts juridiques avant le lancement d’une activité.",
+      "À répartir les tâches d’une équipe selon les compétences disponibles.",
+      "À dépasser le symptôme apparent pour rechercher la cause profonde."
     ],
-    correctIndex: 1,
+    correctIndex: 3,
     explanation: 'Poser successivement « Pourquoi ? » permet de distinguer un symptôme (ex. retards répétés) de sa cause réelle (ex. offre de transport inadaptée aux horaires).',
   },
   {
@@ -229,9 +234,14 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI-GRT 312',
     ueId: 'ue33',
     session: 'SN',
-    prompt: 'Quel outil de créativité consiste à transformer une solution existante (Substituer, Combiner, Adapter, Modifier, Proposer un autre usage, Éliminer, Réorganiser) ?',
-    options: ['SWOT', 'PESTEL', 'SCAMPER', 'DESC'],
-    correctIndex: 2,
+    prompt: 'Quel procédé créatif transforme un produit en lui appliquant sept opérations de génération d’idées ?',
+    options: [
+      "PESTEL, qui classe les facteurs du macro-environnement.",
+      "SCAMPER, qui explore des pistes de transformation d’une solution.",
+      "SWOT, qui distingue forces, faiblesses, opportunités et menaces.",
+      "DESC, qui structure une communication assertive en situation de conflit."
+    ],
+    correctIndex: 1,
     explanation: 'SCAMPER stimule la génération d’idées à partir d’un produit ou service existant en explorant 7 pistes de transformation.',
   },
   {
@@ -241,12 +251,12 @@ export const QCM_UE3: QuizQuestion[] = [
     session: 'LES DEUX',
     prompt: 'Quels trois critères d’équilibre définissent une idée entrepreneuriale solide ?',
     options: [
-      'Originalité, coût maximal et secret absolu.',
-      'Désirabilité, faisabilité et viabilité.',
-      'Rapidité, taille immense et absence totale de risque.',
-      'Notoriété, ancienneté et concurrence nulle.',
+      "Originalité, croissance rapide et absence de concurrence.",
+      "Rentabilité immédiate, faible coût et risque nul.",
+      "Désirabilité, faisabilité et viabilité économique.",
+      "Notoriété, ancienneté et maîtrise complète du marché."
     ],
-    correctIndex: 1,
+    correctIndex: 2,
     explanation: 'Une opportunité viable équilibre désirabilité (les utilisateurs la veulent), faisabilité (technique, financière, organisationnelle) et viabilité économique.',
   },
   {
@@ -254,9 +264,14 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI-GRT 312',
     ueId: 'ue33',
     session: 'LES DEUX',
-    prompt: 'Dans l’espace OHADA et au Cameroun, quelle forme juridique offre une organisation statutaire flexible particulièrement recherchée par les projets innovants ?',
-    options: ['Entreprise individuelle uniquement', 'SAS', 'Association caritative', 'Coopérative agricole obligatoire'],
-    correctIndex: 1,
+    prompt: 'Quel cadre juridique se prête le mieux à une organisation interne sur mesure ?',
+    options: [
+      "La SAS, dont les statuts peuvent organiser la gouvernance avec souplesse.",
+      "La SA, forme encadrée souvent adaptée aux capitaux et projets importants.",
+      "La SARL, forme courante dont le fonctionnement est davantage encadré.",
+      "L’entreprise individuelle, exercée par une personne sans société distincte."
+    ],
+    correctIndex: 0,
     explanation: 'Le cours présente : Entreprise individuelle (personne physique), SARL (PME / structure sociétaire classique), SA (grands projets, forts capitaux) et SAS (organisation statutaire flexible).',
   },
   {
@@ -266,12 +281,12 @@ export const QCM_UE3: QuizQuestion[] = [
     session: 'LES DEUX',
     prompt: 'Quelle différence sépare le micro-environnement du macro-environnement d’une entreprise ?',
     options: [
-      'Le micro-environnement rassemble les acteurs en relation directe (clients, concurrents, fournisseurs, distributeurs) ; le macro-environnement rassemble les grandes forces globales (politique, économie, droit, technologie, société, écologie).',
-      'Le micro-environnement concerne uniquement l’intérieur de l’entreprise (salariés, machines).',
-      'Le macro-environnement ne comprend que les concurrents directs du quartier.',
-      'Le micro-environnement est analysé exclusivement avec la méthode PESTEL.',
+      "Le micro décrit les tendances mondiales ; le macro décrit les acteurs proches.",
+      "Le micro concerne le fonctionnement interne ; le macro, les clients directs.",
+      "Le micro s’analyse par PESTEL ; le macro, par les seuls concurrents.",
+      "Le micro regroupe les acteurs proches ; le macro, les grandes forces externes."
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     explanation: 'L’environnement externe comporte deux niveaux : micro-environnement (acteurs proches) et macro-environnement (grandes forces PESTEL).',
   },
   {
@@ -279,12 +294,12 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI-GRT 312',
     ueId: 'ue33',
     session: 'SN',
-    prompt: 'Dans la matrice SWOT, comment sont classées les quatre dimensions ?',
+    prompt: 'Quelle répartition associe chaque catégorie à son origine ?',
     options: [
-      'Forces et Opportunités en interne ; Faiblesses et Menaces en externe.',
-      'Forces et Faiblesses en interne ; Opportunités et Menaces en externe.',
-      'Toutes les dimensions relèvent uniquement de l’environnement externe.',
-      'Forces et Menaces en interne ; Faiblesses et Opportunités en externe.',
+      "Forces et menaces internes ; faiblesses et opportunités externes.",
+      "Forces et faiblesses internes ; opportunités et menaces externes.",
+      "Opportunités et faiblesses internes ; forces et menaces externes.",
+      "Les quatre dimensions décrivent uniquement les facteurs internes."
     ],
     correctIndex: 1,
     explanation: 'SWOT croise le diagnostic interne (Forces / Faiblesses maîtrisables par l’entreprise) avec le diagnostic externe (Opportunités / Menaces de l’environnement).',
@@ -296,12 +311,12 @@ export const QCM_UE3: QuizQuestion[] = [
     session: 'LES DEUX',
     prompt: 'Dans la méthode PESTEL d’analyse du macro-environnement, que représentent les six lettres ?',
     options: [
-      'Produit, Emploi, Stock, Tarif, Équipe, Livraison.',
-      'Politique, Économique, Socioculturelle, Technologique, Écologique, Légale.',
-      'Planification, Exécution, Suivi, Test, Évaluation, Lancement.',
-      'Partenariat, Export, Subvention, Taxe, Emprunt, Logistique.',
+      "Produit, Emploi, Stock, Tarif, Équipe et Livraison.",
+      "Planification, Exécution, Suivi, Test, Évaluation et Lancement.",
+      "Politique, Économique, Socioculturel, Technologique, Écologique et Légal.",
+      "Partenariat, Export, Subvention, Taxe, Emprunt et Logistique."
     ],
-    correctIndex: 1,
+    correctIndex: 2,
     explanation: 'PESTEL structure la veille et l’analyse des six grandes dimensions globales du macro-environnement influençant le secteur.',
   },
   {
@@ -311,10 +326,10 @@ export const QCM_UE3: QuizQuestion[] = [
     session: 'LES DEUX',
     prompt: 'En écosystème entrepreneurial, quelle distinction sépare un incubateur d’un accélérateur ?',
     options: [
-      'L’incubateur accompagne généralement les projets dans leurs premières phases de maturation ; l’accélérateur accompagne des projets plus matures visant une croissance rapide.',
-      'L’incubateur prête uniquement de l’argent sans aucun coaching.',
-      'L’accélérateur est réservé aux administrations fiscales.',
-      'Les deux termes interdisent tout mentorat.',
+      "L’incubateur structure les projets en émergence ; l’accélérateur soutient leur croissance.",
+      "L’incubateur finance seulement ; l’accélérateur assure uniquement les formalités fiscales.",
+      "L’incubateur vise les entreprises établies ; l’accélérateur accompagne les idées initiales.",
+      "L’incubateur et l’accélérateur désignent la même étape sans différence de maturité."
     ],
     correctIndex: 0,
     explanation: 'Préincubation (idée en amont), incubation (structuration/démarrage vers la création) et accélération (changement d’échelle et croissance rapide) correspondent à des niveaux de maturité distincts.',
@@ -326,12 +341,12 @@ export const QCM_UE3: QuizQuestion[] = [
     session: 'RAT',
     prompt: 'Quelle différence le cours souligne-t-il entre un « problème » et un « risque » entrepreneurial ?',
     options: [
-      'Un problème est une difficulté déjà présente, tandis qu’un risque est un événement incertain qui pourrait se produire et affecter le projet.',
-      'Un risque est toujours positif et un problème toujours nul.',
-      'Un risque est définitif et ne peut jamais être anticipé.',
-      'Un problème relève uniquement du droit fiscal.',
+      "Un problème est une hypothèse ; un risque est une difficulté déjà constatée.",
+      "Un problème est toujours évitable ; un risque se produit nécessairement.",
+      "Un problème concerne le droit ; un risque concerne uniquement la trésorerie.",
+      "Un problème est présent ; un risque est un événement incertain à venir."
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     explanation: 'Identifier un risque consiste à anticiper les événements incertains (probabilité, impact) pour réduire son exposition ou prévoir une solution alternative.',
   },
   {
@@ -339,12 +354,12 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI-GRT 312',
     ueId: 'ue33',
     session: 'LES DEUX',
-    prompt: 'Quelle est la règle fondamentale concernant les prévisions financières d’un business plan ?',
+    prompt: 'Comment construire des projections crédibles dans un plan d’affaires ?',
     options: [
-      'Choisir un chiffre d’affaires arbitrairement élevé pour impressionner le jury.',
-      'Relier chaque chiffre aux hypothèses commerciales et opérationnelles (nombre de clients, volume, prix moyen).',
-      'Ignorer les obligations fiscales et sociales jusqu’à la troisième année.',
-      'Ne pas estimer la trésorerie de départ.',
+      "Fonder les prévisions sur une croissance arbitraire pour convaincre les financeurs.",
+      "Relier chaque estimation à des hypothèses commerciales et opérationnelles explicites.",
+      "Reporter les charges fiscales et sociales après les premières années d’activité.",
+      "Présenter les ventes sans estimer les besoins de trésorerie ni les coûts."
     ],
     correctIndex: 1,
     explanation: 'Chaque prévision chiffrée doit avoir une justification économique cohérente avec le marché et la stratégie commerciale.',
@@ -356,12 +371,12 @@ export const QCM_UE3: QuizQuestion[] = [
     session: 'SN',
     prompt: 'Quelles trois dimensions composent la performance durable d’une entreprise responsable ?',
     options: [
-      'Technique, esthétique et publicitaire.',
-      'Économique, sociale et environnementale.',
-      'Locale, nationale et interplanétaire.',
-      'Fiscale, bancaire et informatique.',
+      "Financière, technologique et commerciale.",
+      "Locale, nationale et internationale.",
+      "Économique, sociale et environnementale.",
+      "Juridique, administrative et numérique."
     ],
-    correctIndex: 1,
+    correctIndex: 2,
     explanation: 'La performance durable recherche un équilibre entre viabilité économique (rentabilité, pérennité), impact social (emploi, inclusion) et préservation environnementale (déchets, énergie, ressources).',
   },
   {
@@ -369,12 +384,12 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI-GRT 312',
     ueId: 'ue33',
     session: 'LES DEUX',
-    prompt: 'Selon la grille de viabilité d’un projet, qu’apporte spécifiquement un business angel par rapport à une banque classique ?',
+    prompt: 'Dans l’analyse de la viabilité d’un projet, qu’apporte un business angel par rapport à une banque classique ?',
     options: [
-      'Des capitaux en échange d’une participation, accompagnés souvent d’expérience et d’un réseau relationnel.',
-      'Uniquement un numéro fiscal NIU.',
-      'La suppression complète des concurrents directs.',
-      'La garantie légale d’un chiffre d’affaires minimum.',
+      "Un apport en capital, souvent associé à de l’expérience et à un réseau.",
+      "Un prêt bancaire remboursable selon une échéance et des garanties fixées.",
+      "Une subvention publique attribuée sans participation au capital.",
+      "Une assurance qui garantit un niveau minimal de chiffre d’affaires."
     ],
     correctIndex: 0,
     explanation: 'Un business angel est un investisseur privé qui apporte financement en capital, expertise entrepreneuriale et carnet d’adresses.',
@@ -387,8 +402,13 @@ export const QCM_UE3: QuizQuestion[] = [
     ueId: 'ue33',
     session: 'LES DEUX',
     prompt: 'Quel organisme national camerounais est chargé de la régulation du secteur des télécommunications et TIC ?',
-    options: ['L’ANTIC', 'L’ART', 'La DGI', 'L’OAPI'],
-    correctIndex: 1,
+    options: [
+      "L’ANTIC",
+      "La DGI",
+      "L’OAPI",
+      "L’ART"
+    ],
+    correctIndex: 3,
     explanation: 'L’ART (Agence de Régulation des Télécommunications) régule le secteur des télécommunications ; l’ANTIC est l’Agence Nationale des Technologies de l’Information et de la Communication (cybersécurité, certification électronique, noms de domaine .cm).',
   },
   {
@@ -398,10 +418,10 @@ export const QCM_UE3: QuizQuestion[] = [
     session: 'LES DEUX',
     prompt: 'Quelle mission principale relève de l’ANTIC au Cameroun ?',
     options: [
-      'La régulation tarifaire des opérateurs de téléphonie mobile.',
-      'La promotion et le suivi des TIC, la cybersécurité, la certification électronique et la gestion du .cm.',
-      'L’immatriculation fiscale des commerçants physiques.',
-      'L’examen des brevets pharmaceutiques.',
+      "La supervision des tarifs et licences des opérateurs télécoms.",
+      "La promotion des TIC, la cybersécurité et la certification électronique.",
+      "L’enregistrement des entreprises et la collecte des impôts commerciaux.",
+      "La délivrance des brevets et marques dans l’espace OAPI."
     ],
     correctIndex: 1,
     explanation: 'L’ANTIC intervient notamment dans la sécurité des systèmes d’information, la veille/réponse aux incidents (CIRT), la certification électronique et la gestion du domaine national .cm.',
@@ -411,14 +431,14 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI 315',
     ueId: 'ue33',
     session: 'SN',
-    prompt: 'Quel texte camerounais fixe le cadre juridique spécifique de la cybersécurité et de la cybercriminalité ?',
+    prompt: 'Quel numéro de loi encadre les infractions commises au moyen des technologies numériques au Cameroun ?',
     options: [
-      'La loi n° 2010/012 du 21 décembre 2010',
-      'La loi n° 2000/011 sur le droit d’auteur',
-      'La loi-cadre n° 2011/012 sur la consommation',
-      'L’ordonnance n° 1974/01 sur le domaine foncier',
+      "La loi n° 2000/011 relative au droit d’auteur.",
+      "La loi-cadre n° 2011/012 relative à la consommation.",
+      "La loi n° 2010/012 sur la cybersécurité et la cybercriminalité.",
+      "La loi n° 2010/013 relative aux communications électroniques."
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     explanation: 'Au Cameroun, la loi n° 2010/012 régit la cybersécurité et la cybercriminalité (avec les volets de protection des systèmes et sanctions pénales des infractions numériques).',
   },
   {
@@ -426,12 +446,12 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI 315',
     ueId: 'ue33',
     session: 'LES DEUX',
-    prompt: 'Quel texte régit le droit d’auteur et les droits voisins (dont la protection des logiciels en tant qu’œuvres de l’esprit) au Cameroun ?',
+    prompt: 'Quel texte camerounais porte sur les droits d’auteur et les droits voisins, y compris pour les logiciels ?',
     options: [
-      'La loi n° 2000/011 du 19 décembre 2000',
-      'La loi n° 2010/013 sur les communications électroniques',
-      'Le Code des assurances CIMA',
-      'La loi n° 2015/018 sur l’activité commerciale',
+      "La loi n° 2000/011 du 19 décembre 2000.",
+      "La loi n° 2010/012 relative à la cybersécurité.",
+      "La loi-cadre n° 2011/012 sur la protection du consommateur.",
+      "La loi n° 2010/013 relative aux communications électroniques."
     ],
     correctIndex: 0,
     explanation: 'La loi n° 2000/011 protège les œuvres de l’esprit, incluant les programmes d’ordinateur (code source et structure) au titre du droit d’auteur.',
@@ -443,12 +463,12 @@ export const QCM_UE3: QuizQuestion[] = [
     session: 'LES DEUX',
     prompt: 'Dans le droit d’auteur appliqué aux logiciels, quelle affirmation est exacte ?',
     options: [
-      'Le droit d’auteur protège uniquement l’idée abstraite de l’algorithme, jamais le code écrit.',
-      'Le droit d’auteur protège la forme originale d’expression (code source, documentation), pas les simples idées ou fonctionnalités.',
-      'Il est impossible de protéger un logiciel sans déposer un brevet d’invention.',
-      'Le développeur perd obligatoirement tout droit moral dès la première vente.',
+      "Il protège l’idée générale d’un algorithme, mais jamais son code écrit.",
+      "Il exige un brevet avant toute protection du logiciel ou de sa documentation.",
+      "Il fait perdre automatiquement les droits moraux dès la première vente.",
+      "Il protège l’expression originale, non les idées ou fonctionnalités seules."
     ],
-    correctIndex: 1,
+    correctIndex: 3,
     explanation: 'Le droit d’auteur protège la mise en forme originale (code source, code objet, interfaces graphiques originales) et non les idées ou concepts mathématiques sous-jacents.',
   },
   {
@@ -457,8 +477,13 @@ export const QCM_UE3: QuizQuestion[] = [
     ueId: 'ue33',
     session: 'LES DEUX',
     prompt: 'Selon le cours GI 315, que prévoit la loi-cadre n° 2011/012 portant protection du consommateur concernant le délai de rétractation ?',
-    options: ['24 heures', '7 jours ouvrables', '14 jours', '6 mois'],
-    correctIndex: 2,
+    options: [
+      "24 heures",
+      "14 jours",
+      "7 jours ouvrables",
+      "6 mois"
+    ],
+    correctIndex: 1,
     explanation: 'Attention à ne pas confondre les deux textes du programme : la loi-cadre n° 2011/012 sur la protection du consommateur (GI 315) prévoit 14 jours, tandis que l’article 30 de la loi n° 2010/012 sur le commerce électronique (GI 343) fixe 7 jours ouvrables à réception physique.',
   },
   {
@@ -468,12 +493,12 @@ export const QCM_UE3: QuizQuestion[] = [
     session: 'SN',
     prompt: 'À quelle condition un écrit électronique et une signature électronique ont-ils une valeur probante équivalente à l’écrit papier ?',
     options: [
-      'Dès qu’un fichier texte est enregistré au format .txt sans chiffrement.',
-      'Lorsque l’émetteur peut être dûment identifié et que l’intégrité du document est garantie dans des conditions fiables (certificat qualifié).',
-      'Uniquement lorsqu’ils sont imprimés puis envoyés par fax.',
-      'Jamais : seul le papier manuscrit est recevable devant un juge.',
+      "Un fichier enregistré suffit, même sans pouvoir identifier son auteur.",
+      "Une impression signée à la main est nécessaire pour toute preuve numérique.",
+      "L’identité de l’émetteur doit être fiable et l’intégrité du document préservée.",
+      "Un certificat garantit la preuve même si le contenu peut être modifié."
     ],
-    correctIndex: 1,
+    correctIndex: 2,
     explanation: 'L’équivalence probante exige deux garanties fondamentales : identification fiable du signataire et préservation de l’intégrité du contenu.',
   },
   {
@@ -481,14 +506,14 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI 315',
     ueId: 'ue33',
     session: 'LES DEUX',
-    prompt: 'Parmi les principes de protection des données à caractère personnel, que signifie le principe de finalité ?',
+    prompt: 'Que signifie le principe de finalité en matière de vie privée ?',
     options: [
-      'Les données peuvent être revendues librement à n’importe quel tiers sans informer l’utilisateur.',
-      'Les données doivent être collectées pour des objectifs déterminés, explicites et légitimes, et non réutilisées de façon incompatible.',
-      'Toutes les données personnelles doivent être conservées éternellement.',
-      'Les utilisateurs n’ont aucun droit d’accès ou de rectification.',
+      "Collecter les données pour des buts déterminés et éviter les usages incompatibles.",
+      "Conserver les données sans limite afin de répondre à tout besoin futur.",
+      "Réutiliser les données pour tout objectif dès lors qu’elles sont exactes.",
+      "Permettre les transferts à des tiers sans définir de but de collecte."
     ],
-    correctIndex: 1,
+    correctIndex: 0,
     explanation: 'Le principe de finalité impose un but précis et licite déclaré lors de la collecte ; il s’accompagne des principes de proportionnalité, d’exactitude, de durée limitée et de sécurité.',
   },
   {
@@ -496,9 +521,14 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI 315',
     ueId: 'ue33',
     session: 'LES DEUX',
-    prompt: 'Quelle infraction de cybercriminalité consiste à usurper l’identité d’un organisme de confiance (banque, opérateur) par courriel ou SMS pour soutirer des identifiants ?',
-    options: ['Le phishing (hameçonnage)', 'Le versioning Git', 'La factorisation LU', 'La médiation'],
-    correctIndex: 0,
+    prompt: 'Quel nom porte l’escroquerie pratiquée par courriel ou SMS pour soutirer des données de connexion en se faisant passer pour une organisation connue ?',
+    options: [
+      "Le pharming, qui redirige une victime vers un faux site.",
+      "Le spam, qui diffuse des messages non sollicités à grande échelle.",
+      "Le spoofing, qui falsifie une adresse ou une identité numérique.",
+      "Le phishing, qui usurpe une source fiable pour obtenir des identifiants."
+    ],
+    correctIndex: 3,
     explanation: 'Le phishing (hameçonnage) exploite l’ingénierie sociale et l’usurpation d’identité numérique pour obtenir frauduleusement des données confidentielles.',
   },
   {
@@ -506,14 +536,14 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI 315',
     ueId: 'ue33',
     session: 'RAT',
-    prompt: 'Dans le contrat de développement ou de licence logicielle, quelle différence sépare une licence libre copyleft (ex. GPL) d’une licence permissive (ex. MIT) ?',
+    prompt: 'Dans quel cas la modification d’un programme doit-elle rester diffusée sous les mêmes conditions ?',
     options: [
-      'La licence copyleft impose que les œuvres dérivées redistribuées conservent la même licence libre ; une licence permissive autorise généralement l’intégration dans un logiciel propriétaire.',
-      'La licence MIT interdit toute modification du code source.',
-      'La licence GPL interdit la lecture du code source.',
-      'Les licences libres rendent le logiciel totalement illégal en entreprise.',
+      "La licence MIT interdit la redistribution des versions modifiées.",
+      "Le copyleft conserve la même licence sur les dérivés ; MIT permet plus de réutilisations.",
+      "La GPL empêche la consultation du code source par les utilisateurs.",
+      "Les deux licences interdisent l’usage commercial des logiciels concernés."
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     explanation: 'Une licence copyleft (GPL) protège la pérennité du caractère libre sur les travaux dérivés ; une licence permissive (MIT, BSD, Apache) offre plus de souplesse de redistribution.',
   },
   {
@@ -521,14 +551,14 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI 315',
     ueId: 'ue33',
     session: 'LES DEUX',
-    prompt: 'En droit des contrats informatiques, quelle est la différence entre une obligation de moyens et une obligation de résultat ?',
+    prompt: 'Quel effet cette distinction produit-elle sur les engagements et leur exécution en cas de litige ?',
     options: [
-      'Obligation de moyens : le prestataire s’engage à fournir le résultat exact garanti ; obligation de résultat : il fait seulement de son mieux.',
-      'Obligation de moyens : le prestataire mobilise les compétences et diligences raisonnables ; obligation de résultat : il garantit l’atteinte précise de l’objectif convenu.',
-      'Les deux notions signifient que le contrat peut être rompu sans motif.',
-      'Seule l’obligation de moyens s’applique à la livraison d’un logiciel standard.',
+      "Moyens : garantir l’objectif ; résultat : fournir des diligences raisonnables.",
+      "Moyens : rompre librement ; résultat : maintenir le contrat sans recours.",
+      "Moyens : agir avec diligence ; résultat : atteindre l’objectif convenu.",
+      "Les deux obligations garantissent le même résultat et la même preuve."
     ],
-    correctIndex: 1,
+    correctIndex: 2,
     explanation: 'La qualification d’obligation de moyens (ex. conseil, assistance) ou de résultat (ex. disponibilité SLA mesurable, livraison conforme) détermine la charge de la preuve en cas d’inexécution.',
   },
   {
@@ -536,8 +566,13 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI 315',
     ueId: 'ue33',
     session: 'SN',
-    prompt: 'Quelle clause d’un contrat d’hébergement ou d’infogérance définit les engagements mesurables de niveau de service (disponibilité, temps de rétablissement) ?',
-    options: ['SLA (Service Level Agreement)', 'CSV', 'RGB', 'UML'],
+    prompt: 'Quel sigle désigne l’accord qui précise des seuils vérifiables de qualité d’hébergement ?',
+    options: [
+      "SLA (Service Level Agreement)",
+      "KPI (Key Performance Indicator)",
+      "SLO (Service Level Objective)",
+      "SLI (Service Level Indicator)"
+    ],
     correctIndex: 0,
     explanation: 'Le SLA fixe les indicateurs de qualité de service (taux de disponibilité, délai de réponse incident, pénalités éventuelles).',
   },
@@ -546,14 +581,14 @@ export const QCM_UE3: QuizQuestion[] = [
     subjectCode: 'GI 315',
     ueId: 'ue33',
     session: 'LES DEUX',
-    prompt: 'Quelle différence fondamentale distingue la propriété intellectuelle industrielle de la propriété littéraire et artistique ?',
+    prompt: 'Quelle distinction juridique principale est correcte ?',
     options: [
-      'La propriété industrielle (brevets, marques, dessins via l’OAPI) protège l’innovation technique et commerciale ; la propriété littéraire et artistique protège les œuvres de l’esprit (dont les logiciels).',
-      'La propriété industrielle est uniquement orale et ne nécessite aucun dépôt.',
-      'La propriété littéraire et artistique est gérée par l’ART.',
-      'Les marques commerciales sont protégées par le droit des contrats de travail.',
+      "La propriété industrielle protège les œuvres ; le droit d’auteur protège les marques.",
+      "Les deux branches couvrent les mêmes créations et exigent un dépôt identique.",
+      "La propriété industrielle relève des contrats ; le droit d’auteur relève de l’ART.",
+      "La propriété industrielle couvre notamment brevets et marques ; le droit d’auteur protège les œuvres."
     ],
-    correctIndex: 0,
+    correctIndex: 3,
     explanation: 'Dans l’espace africain OAPI, les titres de propriété industrielle (marques, brevets, modèles) font l’objet d’un enregistrement, tandis que le droit d’auteur naît dès la création de l’œuvre originale.',
   },
 ];
