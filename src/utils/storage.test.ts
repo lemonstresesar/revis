@@ -24,8 +24,14 @@ test('query parameters ?autostart=1 or ?view=quiz bypass welcome screen', () => 
 test('hasRecordedActivity detects existing student progress', () => {
   assert.equal(hasRecordedActivity(getDefaultProgress()), false);
   assert.equal(
-    hasRecordedActivity({ starterScores: { 'GI 311': { score: 2, total: 3, timestamp: 1 } } }),
+    hasRecordedActivity({
+      ...getDefaultProgress(),
+      starterScores: { 'GI 311': { score: 2, total: 3, lastDate: '2026-12-20' } },
+    }),
     true
   );
-  assert.equal(hasRecordedActivity({ completedSections: { 'gi311-intro': true } }), true);
+  assert.equal(
+    hasRecordedActivity({ ...getDefaultProgress(), completedSections: ['gi311-intro'] }),
+    true
+  );
 });

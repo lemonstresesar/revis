@@ -22,10 +22,8 @@ export function parseStudyTextToFlashcards(
         id: `custom-${now}-${cards.length}`,
         subjectCode,
         ueId,
-        session: 'LES DEUX',
         front,
         back,
-        tag: 'Note importée',
         isCustom: true,
       });
     }
@@ -42,10 +40,8 @@ export function parseStudyTextToFlashcards(
         id: `custom-${now}-${cards.length}`,
         subjectCode,
         ueId,
-        session: 'LES DEUX',
         front: sepMatch[0].trim(),
         back: sepMatch.slice(1).join(' — ').trim(),
-        tag: 'Note importée',
         isCustom: true,
       });
     }
@@ -64,10 +60,8 @@ export function parseStudyTextToFlashcards(
           id: `custom-${now}-${cards.length}`,
           subjectCode,
           ueId,
-          session: 'LES DEUX',
           front,
           back,
-          tag: 'Note importée',
           isCustom: true,
         });
       }

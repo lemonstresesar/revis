@@ -34,4 +34,4 @@ Objectif demandé : les exercices de démarrage doivent être **complets (plusie
 
 ## Points à trancher (non modifiés)
 - Loi e-commerce — DÉCISION DE L’UTILISATEUR (2026-12-20) : on garde le support du cours (« loi 2010/012, art. 30, 7 jours ouvrables ») partout. Pour info, le texte officiel est la loi 2010/021 (art. 20, 15 jours à partir du lendemain de la réception) ; la 2010/012 porte sur la cybersécurité. Ne pas « corriger » sans nouvel accord.
-- `src/utils/storage.test.ts` est périmé (importe `shouldShowWelcome`, formats de progression obsolètes) : cassé avant ce travail, hors périmètre.
+- `storage.test.ts` et `txtImporter.ts` corrigés (2026-12-20) : plus aucune erreur tsc, 42 tests verts.

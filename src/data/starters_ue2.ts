@@ -847,7 +847,7 @@ export const STARTERS_UE2: StarterExercise[] = [
         id: 'st-gi322b-2-q4',
         label: 'd)',
         prompt:
-          'On poursuit : x₂ entre dans la base (ratios 2 / (4/3) = 1,5 ; 5 / (5/3) = 3 ; 4 / (2/3) = 6), donc s₂ sort. Quelle est la valeur optimale Z* ?',
+          'On poursuit : x₂ entre dans la base (ratios dans l’ordre du tableau : 4 / (2/3) = 6 ; 2 / (4/3) = 1,5 ; 5 / (5/3) = 3), donc s₂ sort. Quelle est la valeur optimale Z* ?',
         placeholder: 'Z*',
         answerType: 'number',
         expectedNumeric: 21,

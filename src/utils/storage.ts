@@ -36,6 +36,19 @@ export function hasRecordedActivity(p: RevisionProgress): boolean {
   );
 }
 
+/**
+ * Faut-il afficher l'écran d'accueil ? Non si l'étudiant l'a déjà passé ou a déjà de
+ * l'activité, ni si l'URL demande directement une vue (?view=quiz) ou ?autostart=1.
+ * ?view=welcome force l'accueil pour un nouvel utilisateur.
+ */
+export function shouldShowWelcome(progress: RevisionProgress, search = ''): boolean {
+  if (progress.onboardingDone || hasRecordedActivity(progress)) return false;
+  const params = new URLSearchParams(search);
+  if (params.has('autostart')) return false;
+  const view = params.get('view');
+  return !view || view === 'welcome';
+}
+
 export function updateStreak(progress: RevisionProgress): RevisionProgress {
   const today = todayISO();
   if (progress.lastStudyDate === today) return progress;

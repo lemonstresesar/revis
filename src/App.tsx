@@ -24,7 +24,7 @@ import type {
 } from './types/revision';
 import {
   getDefaultProgress,
-  hasRecordedActivity,
+  shouldShowWelcome,
   loadProgress,
   saveProgress,
   todayISO,
@@ -81,10 +81,7 @@ export default function App() {
     saveProgress(progress);
   }, [progress]);
 
-  const showWelcome =
-    !progress.onboardingDone &&
-    !hasRecordedActivity(progress) &&
-    !new URLSearchParams(window.location.search).has('view');
+  const showWelcome = shouldShowWelcome(progress, window.location.search);
 
   const handleSelectSubject = (code: string) => {
     setSelectedSubjectCode(code);
