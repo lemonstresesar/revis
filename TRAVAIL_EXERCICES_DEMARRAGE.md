@@ -14,7 +14,12 @@ Objectif demandé : les exercices de démarrage doivent être **complets (plusie
 - [x] Données UE2 `src/data/starters_ue2.ts` (GI 201, GI 202, GI 322B)
 - [x] Données UE3 `src/data/starters_ue3.ts` (GI 312, GI-GRT 312, GI 315, GI 333)
 - [x] Test de structure `src/data/starters.test.ts` (44 exercices, 264 questions : 4 exercices × 6 questions par matière)
-- [ ] Recalcul INDÉPENDANT des réponses (numériques et choix) par UE — non fait à ce stade, risque d’erreurs de contenu
+- [ ] Recalcul INDÉPENDANT des réponses (numériques et choix) par UE :
+  - [x] GI 333 (24 questions) : toutes justes (relecture 2026-12-20), 1 formulation d’IC corrigée
+  - [ ] UE1 : GI 321, GI 322A, GI 323, GI 343 (96 questions → 4×24)
+  - [ ] UE2 : GI 201, GI 202, GI 322B (72 questions)
+  - [ ] UE3 : GI 312, GI-GRT 312, GI 315 (72 questions)
+  Méthode : résoudre chaque question soi-même (script bun) AVANT de lire expectedNumeric/explanation, puis comparer ; corriger dans src/data/starters_ue*.ts
 - [x] `src/utils/starterCheck.ts` : notation par question + expressions de calcul
 - [x] `src/utils/calc.ts` (+ calc.test.ts) : calculatrice sécurisée (zone de calcul sur le site)
 - [x] `src/components/StarterExerciseView.tsx` + `ScratchCalculator.tsx` : exercice multi-questions, zone « Mon développement », calculatrice, correction étape par étape

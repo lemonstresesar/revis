@@ -1249,7 +1249,7 @@ export const STARTERS_UE3: StarterExercise[] = [
         'Calculer la borne supérieure du même intervalle de confiance à 95 %. Arrondir à 3 décimales.',
         2.716,
         0.001,
-        '1. Même demi-largeur : 0,196 (voir question précédente).\n2. Borne supérieure : x̄ + 0,196 = 2,52 + 0,196 = 2,716.\nRésultat : IC à 95 % = [2,324 ; 2,716] s. Avec probabilité 95 %, cet intervalle contient la vraie moyenne μ.',
+        '1. Même demi-largeur : 0,196 (voir question précédente).\n2. Borne supérieure : x̄ + 0,196 = 2,52 + 0,196 = 2,716.\nRésultat : IC à 95 % = [2,324 ; 2,716] s. Interprétation : la méthode fournit un intervalle contenant la vraie moyenne μ dans 95 % des échantillons possibles (μ est fixe, c’est l’intervalle qui varie).',
         { unit: 's' }
       ),
       numQ(
