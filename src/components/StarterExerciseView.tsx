@@ -9,11 +9,18 @@ import {
   BookOpen,
   Award,
   ClipboardCheck,
+  Lightbulb,
+  NotebookPen,
 } from 'lucide-react';
 import { ALL_SUBJECTS, UES } from '../data/quizzesAndCards';
 import { getStarterExercisesForSubject, STARTER_EXERCISES } from '../data/starterExercises';
-import { StarterAttemptRecord } from '../types/revision';
-import { gradeStarterExercise } from '../utils/starterCheck';
+import { StarterAttemptRecord, StarterExercise, StarterQuestion } from '../types/revision';
+import {
+  formatExpectedAnswer,
+  gradeStarterExercise,
+  STARTER_PASS_RATIO,
+} from '../utils/starterCheck';
+import { ScratchCalculator } from './ScratchCalculator';
 
 interface StarterExerciseViewProps {
   selectedSubjectCode: string;
@@ -25,6 +32,13 @@ interface StarterExerciseViewProps {
   onGoToQuiz?: (subjectCode: string) => void;
   onGoToQro?: (subjectCode: string) => void;
 }
+
+/** Un enregistrement valide a le format multi-questions (les anciens formats sont ignorés). */
+function isValidAttempt(attempt: StarterAttemptRecord | undefined): attempt is StarterAttemptRecord {
+  return Boolean(attempt && attempt.answers && attempt.results && typeof attempt.score === 'number');
+}
+
+const PASS_PERCENT = Math.round(STARTER_PASS_RATIO * 100);
 
 export const StarterExerciseView: React.FC<StarterExerciseViewProps> = ({
   selectedSubjectCode,
@@ -46,70 +60,152 @@ export const StarterExerciseView: React.FC<StarterExerciseViewProps> = ({
     [activeSubject.code]
   );
 
-  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [drafts, setDrafts] = useState<Record<string, Record<string, string>>>({});
+  const [works, setWorks] = useState<Record<string, string>>({});
   const [editingIds, setEditingIds] = useState<Record<string, boolean>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const stats = useMemo(() => {
     let submitted = 0;
-    let correct = 0;
+    let passed = 0;
+    let questionsCorrect = 0;
+    let questionsTotal = 0;
     for (const ex of exercises) {
+      questionsTotal += ex.questions.length;
       const attempt = starterAttempts[ex.id];
-      if (attempt) {
+      if (isValidAttempt(attempt)) {
         submitted += 1;
-        if (attempt.isCorrect) correct += 1;
+        questionsCorrect += attempt.score;
+        if (attempt.isCorrect) passed += 1;
       }
     }
-    return { submitted, correct, total: exercises.length };
+    return { submitted, passed, total: exercises.length, questionsCorrect, questionsTotal };
   }, [exercises, starterAttempts]);
 
-  const handleSubmit = (exerciseId: string, e: React.FormEvent) => {
-    e.preventDefault();
-    const exercise = exercises.find((item) => item.id === exerciseId);
-    if (!exercise) return;
+  const setAnswer = (exerciseId: string, questionId: string, value: string) => {
+    setDrafts((prev) => ({
+      ...prev,
+      [exerciseId]: { ...(prev[exerciseId] ?? {}), [questionId]: value },
+    }));
+    setErrors((prev) => ({ ...prev, [exerciseId]: '' }));
+  };
 
-    const raw = (drafts[exerciseId] ?? '').trim();
-    if (!raw) {
+  const handleSubmit = (exercise: StarterExercise, e: React.FormEvent) => {
+    e.preventDefault();
+    const saved = starterAttempts[exercise.id];
+    const base = isValidAttempt(saved) ? saved.answers : {};
+    const answers: Record<string, string> = {};
+    for (const q of exercise.questions) {
+      answers[q.id] = (drafts[exercise.id]?.[q.id] ?? base[q.id] ?? '').trim();
+    }
+
+    if (exercise.questions.every((q) => !answers[q.id])) {
       setErrors((prev) => ({
         ...prev,
-        [exerciseId]:
-          exercise.answerType === 'choice'
-            ? 'Sélectionne une réponse avant de valider.'
-            : 'Saisis ton résultat obtenu à la main avant de valider.',
+        [exercise.id]: 'Réponds à au moins une question avant de valider.',
       }));
       return;
     }
 
-    const graded = gradeStarterExercise(exercise, raw);
+    const graded = gradeStarterExercise(exercise, answers);
     const attempt: StarterAttemptRecord = {
-      answer: raw,
+      answers,
+      results: graded.results,
+      work: (works[exercise.id] ?? (isValidAttempt(saved) ? saved.work : '') ?? '').trim(),
+      score: graded.score,
+      total: graded.total,
       isCorrect: graded.isCorrect,
       submittedAt: new Date().toISOString(),
     };
 
-    onSaveStarterAttempt(exerciseId, attempt);
-    setEditingIds((prev) => ({ ...prev, [exerciseId]: false }));
-    setErrors((prev) => ({ ...prev, [exerciseId]: '' }));
+    onSaveStarterAttempt(exercise.id, attempt);
+    setEditingIds((prev) => ({ ...prev, [exercise.id]: false }));
+    setErrors((prev) => ({ ...prev, [exercise.id]: '' }));
 
     const nextAttempts: Record<string, StarterAttemptRecord> = {
       ...starterAttempts,
-      [exerciseId]: attempt,
+      [exercise.id]: attempt,
     };
-    const score = exercises.filter((item) => nextAttempts[item.id]?.isCorrect).length;
-    onCompleteStarter(activeSubject.code, score, exercises.length);
+    const passedCount = exercises.filter((item) => {
+      const a = nextAttempts[item.id];
+      return isValidAttempt(a) && a.isCorrect;
+    }).length;
+    onCompleteStarter(activeSubject.code, passedCount, exercises.length);
   };
 
-  const handleRetry = (exerciseId: string) => {
-    const saved = starterAttempts[exerciseId];
-    setDrafts((prev) => ({
-      ...prev,
-      [exerciseId]: saved?.answer ?? prev[exerciseId] ?? '',
-    }));
-    setEditingIds((prev) => ({ ...prev, [exerciseId]: true }));
-    setErrors((prev) => ({ ...prev, [exerciseId]: '' }));
+  const handleRetry = (exercise: StarterExercise) => {
+    const saved = starterAttempts[exercise.id];
+    if (isValidAttempt(saved)) {
+      setDrafts((prev) => ({ ...prev, [exercise.id]: { ...saved.answers } }));
+      setWorks((prev) => ({ ...prev, [exercise.id]: saved.work ?? '' }));
+    }
+    setEditingIds((prev) => ({ ...prev, [exercise.id]: true }));
+    setErrors((prev) => ({ ...prev, [exercise.id]: '' }));
   };
 
   const allDone = stats.total > 0 && stats.submitted >= stats.total;
+
+  const renderQuestionInput = (
+    exercise: StarterExercise,
+    question: StarterQuestion,
+    value: string,
+    locked: boolean
+  ) => {
+    if (question.answerType === 'choice' && question.choices) {
+      return (
+        <fieldset className="space-y-2" disabled={locked}>
+          <legend className="sr-only">Choisis une réponse</legend>
+          {question.choices.map((choice) => {
+            const selected = value === choice;
+            return (
+              <label
+                key={choice}
+                className={`flex items-start gap-3 p-3 rounded-xl border text-sm transition ${
+                  locked ? 'cursor-not-allowed' : 'cursor-pointer'
+                } ${
+                  selected
+                    ? 'bg-slate-900 text-white border-slate-900'
+                    : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100'
+                }`}
+              >
+                <input
+                  type="radio"
+                  name={`starter-${question.id}`}
+                  value={choice}
+                  checked={selected}
+                  disabled={locked}
+                  onChange={(e) => setAnswer(exercise.id, question.id, e.target.value)}
+                  className="mt-1 accent-indigo-500"
+                />
+                <span className="leading-snug">{choice}</span>
+              </label>
+            );
+          })}
+        </fieldset>
+      );
+    }
+
+    return (
+      <div className="flex flex-col sm:flex-row gap-2 sm:items-center">
+        <input
+          id={`starter-input-${question.id}`}
+          type="text"
+          aria-label={`Réponse à la question ${question.label}`}
+          inputMode={question.answerType === 'number' ? 'decimal' : 'text'}
+          value={value}
+          disabled={locked}
+          onChange={(e) => setAnswer(exercise.id, question.id, e.target.value)}
+          placeholder={question.placeholder ?? (question.answerType === 'number' ? 'Résultat' : 'Ta réponse')}
+          className={`flex-1 rounded-xl border px-3.5 py-2.5 text-sm font-mono text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition ${
+            locked ? 'bg-slate-50 border-slate-200 cursor-not-allowed' : 'bg-white border-slate-300'
+          }`}
+        />
+        {question.unit && (
+          <span className="text-sm font-semibold text-slate-600 shrink-0">{question.unit}</span>
+        )}
+      </div>
+    );
+  };
 
   return (
     <div className="space-y-6 animate-enter">
@@ -124,13 +220,19 @@ export const StarterExerciseView: React.FC<StarterExerciseViewProps> = ({
               {activeSubject.code} — {activeSubject.shortTitle}
             </h1>
             <p className="text-sm text-slate-600 mt-1">
-              2 exercices courts par matière à résoudre sur papier, sans indice.
+              {exercises.length} exercices complets à plusieurs questions : tu calcules et rédiges sur le
+              site, puis tu obtiens la correction développée de chaque question.
             </p>
           </div>
-          <div className="text-sm text-slate-600 tabular-nums shrink-0">
-            <strong className="text-slate-900">{stats.submitted}/{stats.total}</strong> soumis
-            <span className="mx-2 text-slate-300" aria-hidden="true">·</span>
-            <strong className="text-emerald-700">{stats.correct}/{stats.total}</strong> réussis
+          <div className="text-sm text-slate-600 tabular-nums shrink-0 sm:text-right">
+            <div>
+              <strong className="text-slate-900">{stats.submitted}/{stats.total}</strong> exercices rendus
+              <span className="mx-2 text-slate-300" aria-hidden="true">·</span>
+              <strong className="text-emerald-700">{stats.passed}/{stats.total}</strong> réussis
+            </div>
+            <div className="text-xs text-slate-500 mt-0.5">
+              {stats.questionsCorrect}/{stats.questionsTotal} questions justes
+            </div>
           </div>
         </div>
 
@@ -138,7 +240,9 @@ export const StarterExerciseView: React.FC<StarterExerciseViewProps> = ({
         <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-950">
           <ShieldAlert className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
           <p className="font-medium leading-snug">
-            À faire à la main, sans aide — la correction détaillée s’affiche uniquement après validation.
+            Sans aide : fais les calculs dans la zone de calcul, rédige ton développement, puis valide.
+            La correction détaillée s’affiche uniquement après validation. Un exercice est réussi à partir
+            de {PASS_PERCENT} % de questions justes.
           </p>
         </div>
 
@@ -156,7 +260,7 @@ export const StarterExerciseView: React.FC<StarterExerciseViewProps> = ({
               if (!subj) return null;
               const isSelected = subj.code === activeSubject.code;
               const subjExercises = STARTER_EXERCISES.filter((ex) => ex.subjectCode === subj.code);
-              const done = subjExercises.filter((ex) => Boolean(starterAttempts[ex.id])).length;
+              const done = subjExercises.filter((ex) => isValidAttempt(starterAttempts[ex.id])).length;
               return (
                 <button
                   key={subj.code}
@@ -183,10 +287,12 @@ export const StarterExerciseView: React.FC<StarterExerciseViewProps> = ({
             <Award className="w-6 h-6 text-emerald-700 shrink-0 mt-0.5" />
             <div>
               <h2 className="text-base font-bold text-emerald-950">
-                Exercices de démarrage complétés pour {activeSubject.code}
+                Exercices de démarrage rendus pour {activeSubject.code}
               </h2>
               <p className="text-sm text-emerald-800 mt-0.5 tabular-nums">
-                Score : {stats.correct}/{stats.total} réussi(s). Passe au cours ou vérifie l’ensemble des étapes de la leçon.
+                {stats.passed}/{stats.total} exercice(s) réussi(s) · {stats.questionsCorrect}/
+                {stats.questionsTotal} questions justes. Passe au cours ou vérifie l’ensemble des étapes de
+                la leçon.
               </p>
             </div>
           </div>
@@ -225,53 +331,60 @@ export const StarterExerciseView: React.FC<StarterExerciseViewProps> = ({
         </div>
       )}
 
-      {/* Exercise Cards */}
-      <div className="space-y-5">
+      {/* Exercise cards */}
+      <div className="space-y-6">
         {exercises.map((exercise, index) => {
-          const savedAttempt = starterAttempts[exercise.id];
+          const rawAttempt = starterAttempts[exercise.id];
+          const savedAttempt = isValidAttempt(rawAttempt) ? rawAttempt : undefined;
           const isEditing = Boolean(editingIds[exercise.id]);
           const showResult = Boolean(savedAttempt) && !isEditing;
-          const currentValue = drafts[exercise.id] ?? savedAttempt?.answer ?? '';
-          const gradedPreview = savedAttempt
-            ? gradeStarterExercise(exercise, savedAttempt.answer)
-            : null;
+          const values: Record<string, string> = drafts[exercise.id] ?? savedAttempt?.answers ?? {};
+          const workValue = works[exercise.id] ?? savedAttempt?.work ?? '';
+          const answeredCount = exercise.questions.filter((q) => (values[q.id] ?? '').trim()).length;
 
           return (
             <section
               key={exercise.id}
-              className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4"
+              className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
                   <PenTool className="w-3.5 h-3.5" />
-                  <span>Exercice {index + 1} sur {exercises.length} · Sans aide</span>
+                  <span>
+                    Exercice {index + 1} sur {exercises.length} · {exercise.questions.length} questions
+                  </span>
                 </div>
                 {showResult && savedAttempt ? (
                   <span
-                    className={`inline-flex items-center gap-1.5 text-xs font-bold ${
+                    className={`inline-flex items-center gap-1.5 text-xs font-bold tabular-nums ${
                       savedAttempt.isCorrect ? 'text-emerald-700' : 'text-rose-700'
                     }`}
                   >
                     {savedAttempt.isCorrect ? (
-                      <>
-                        <CheckCircle2 className="w-4 h-4" />
-                        Exact
-                      </>
+                      <CheckCircle2 className="w-4 h-4" />
                     ) : (
-                      <>
-                        <XCircle className="w-4 h-4" />
-                        À corriger
-                      </>
+                      <XCircle className="w-4 h-4" />
                     )}
+                    {savedAttempt.score}/{savedAttempt.total} ·{' '}
+                    {savedAttempt.isCorrect ? 'Réussi' : 'À revoir'}
                   </span>
                 ) : (
-                  <span className="text-xs font-medium text-slate-500">
-                    En attente de validation
+                  <span className="text-xs font-medium text-slate-500 tabular-nums">
+                    {answeredCount}/{exercise.questions.length} répondues
                   </span>
                 )}
               </div>
 
-              <h2 className="text-lg font-bold text-slate-900">{exercise.title}</h2>
+              <div>
+                <h2 className="text-lg font-bold text-slate-900">{exercise.title}</h2>
+                {exercise.topic && (
+                  <p className="text-xs font-medium text-slate-500 mt-0.5">{exercise.topic}</p>
+                )}
+              </div>
+
+              <p className="text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line">
+                {exercise.statement}
+              </p>
 
               {exercise.context && (
                 <pre className="rounded-xl bg-slate-900 text-slate-100 p-4 text-xs sm:text-sm font-mono overflow-x-auto leading-relaxed">
@@ -279,83 +392,87 @@ export const StarterExerciseView: React.FC<StarterExerciseViewProps> = ({
                 </pre>
               )}
 
-              <p className="text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line">
-                {exercise.prompt}
-              </p>
-
-              <form onSubmit={(e) => handleSubmit(exercise.id, e)} className="space-y-4">
-                {exercise.answerType === 'choice' && exercise.choices ? (
-                  <fieldset className="space-y-2" disabled={showResult}>
-                    <legend className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
-                      Choisis une réponse
-                    </legend>
-                    {exercise.choices.map((choice) => {
-                      const selected = currentValue === choice;
-                      return (
-                        <label
-                          key={choice}
-                          className={`flex items-start gap-3 p-3.5 rounded-xl border text-sm transition ${
-                            showResult ? 'cursor-not-allowed' : 'cursor-pointer'
-                          } ${
-                            selected
-                              ? 'bg-slate-900 text-white border-slate-900'
-                              : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100'
-                          }`}
-                        >
-                          <input
-                            type="radio"
-                            name={`starter-${exercise.id}`}
-                            value={choice}
-                            checked={selected}
-                            disabled={showResult}
-                            onChange={(e) => {
-                              setDrafts((prev) => ({
-                                ...prev,
-                                [exercise.id]: e.target.value,
-                              }));
-                              setErrors((prev) => ({ ...prev, [exercise.id]: '' }));
-                            }}
-                            className="mt-1 accent-indigo-500"
-                          />
-                          <span className="leading-snug">{choice}</span>
-                        </label>
-                      );
-                    })}
-                  </fieldset>
-                ) : (
-                  <div>
-                    <label
-                      htmlFor={`starter-input-${exercise.id}`}
-                      className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5"
-                    >
-                      Ta réponse {exercise.unit ? `(${exercise.unit})` : ''}
-                    </label>
-                    <div className="flex flex-col sm:flex-row gap-2 sm:items-center">
-                      <input
-                        id={`starter-input-${exercise.id}`}
-                        type="text"
-                        inputMode={exercise.answerType === 'number' ? 'decimal' : 'text'}
-                        value={currentValue}
-                        disabled={showResult}
-                        onChange={(e) => {
-                          setDrafts((prev) => ({
-                            ...prev,
-                            [exercise.id]: e.target.value,
-                          }));
-                          setErrors((prev) => ({ ...prev, [exercise.id]: '' }));
-                        }}
-                        placeholder={exercise.placeholder}
-                        className={`flex-1 rounded-xl border px-3.5 py-2.5 text-sm font-mono text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition ${
+              <form onSubmit={(e) => handleSubmit(exercise, e)} className="space-y-5">
+                <ol className="space-y-5">
+                  {exercise.questions.map((question) => {
+                    const value = values[question.id] ?? '';
+                    const ok = savedAttempt?.results[question.id];
+                    return (
+                      <li
+                        key={question.id}
+                        className={`rounded-xl border p-4 space-y-3 ${
                           showResult
-                            ? 'bg-slate-50 border-slate-200 cursor-not-allowed'
-                            : 'bg-white border-slate-300'
+                            ? ok
+                              ? 'border-emerald-200 bg-emerald-50/40'
+                              : 'border-rose-200 bg-rose-50/40'
+                            : 'border-slate-200 bg-white'
                         }`}
+                      >
+                        <div className="flex items-start gap-3">
+                          <span className="inline-flex items-center justify-center min-w-7 h-7 px-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">
+                            {question.label}
+                          </span>
+                          <p className="text-sm sm:text-base text-slate-900 leading-relaxed whitespace-pre-line flex-1">
+                            {question.prompt}
+                          </p>
+                          {showResult &&
+                            (ok ? (
+                              <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" aria-label="Juste" />
+                            ) : (
+                              <XCircle className="w-5 h-5 text-rose-700 shrink-0" aria-label="Faux" />
+                            ))}
+                        </div>
+
+                        {renderQuestionInput(exercise, question, value, showResult)}
+
+                        {showResult && (
+                          <div className="space-y-2.5 animate-pop">
+                            <p className="text-xs text-slate-700">
+                              Ta réponse :{' '}
+                              <span className="font-mono font-semibold">
+                                {value.trim() ? value : '— (sans réponse)'}
+                              </span>
+                              <span className="mx-2 text-slate-400">·</span>
+                              Attendu :{' '}
+                              <span className="font-mono font-semibold">
+                                {formatExpectedAnswer(question)}
+                              </span>
+                            </p>
+                            <div className="rounded-lg bg-white border border-slate-200 p-3.5">
+                              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                                Correction développée
+                              </h3>
+                              <p className="text-sm text-slate-800 leading-relaxed whitespace-pre-line">
+                                {question.explanation}
+                              </p>
+                            </div>
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+
+                {/* Calculs et développement faits sur le site */}
+                {!showResult && (
+                  <div className="grid gap-4 lg:grid-cols-2">
+                    <ScratchCalculator />
+                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2">
+                      <label
+                        htmlFor={`starter-work-${exercise.id}`}
+                        className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700"
+                      >
+                        <NotebookPen className="w-3.5 h-3.5" />
+                        Mon développement
+                      </label>
+                      <textarea
+                        id={`starter-work-${exercise.id}`}
+                        value={workValue}
+                        onChange={(e) => setWorks((prev) => ({ ...prev, [exercise.id]: e.target.value }))}
+                        rows={7}
+                        placeholder="Pose ici tes formules, tes étapes de calcul et ton raisonnement. Tu pourras le comparer à la correction."
+                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-mono text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-y"
                       />
-                      {exercise.unit && (
-                        <span className="text-sm font-semibold text-slate-600 shrink-0">
-                          {exercise.unit}
-                        </span>
-                      )}
                     </div>
                   </div>
                 )}
@@ -371,14 +488,14 @@ export const StarterExerciseView: React.FC<StarterExerciseViewProps> = ({
                     type="submit"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition cursor-pointer"
                   >
-                    Valider et voir la correction
+                    Valider l’exercice et voir la correction
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 )}
               </form>
 
-              {/* Post-submission feedback & worked correction ONLY */}
-              {showResult && savedAttempt && gradedPreview && (
+              {/* Bilan après validation */}
+              {showResult && savedAttempt && (
                 <div
                   className={`rounded-xl border p-4 space-y-3 animate-pop ${
                     savedAttempt.isCorrect
@@ -387,33 +504,20 @@ export const StarterExerciseView: React.FC<StarterExerciseViewProps> = ({
                   }`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="flex items-start gap-2.5">
-                      {savedAttempt.isCorrect ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
-                      ) : (
-                        <XCircle className="w-5 h-5 text-rose-700 shrink-0 mt-0.5" />
-                      )}
-                      <div>
-                        <p
-                          className={`text-sm font-bold ${
-                            savedAttempt.isCorrect ? 'text-emerald-950' : 'text-rose-950'
-                          }`}
-                        >
-                          {savedAttempt.isCorrect
-                            ? 'Bonne réponse !'
-                            : 'Pas encore exact — compare avec la correction ci-dessous.'}
-                        </p>
-                        <p className="text-xs text-slate-700 mt-1">
-                          Ta réponse : <span className="font-mono font-semibold">{savedAttempt.answer}</span>
-                          <span className="mx-2 text-slate-400">·</span>
-                          Attendu : <span className="font-mono font-semibold">{gradedPreview.expectedDisplay}</span>
-                        </p>
-                      </div>
-                    </div>
-
+                    <p
+                      className={`text-sm font-bold ${
+                        savedAttempt.isCorrect ? 'text-emerald-950' : 'text-rose-950'
+                      }`}
+                    >
+                      {savedAttempt.isCorrect
+                        ? `Exercice réussi : ${savedAttempt.score}/${savedAttempt.total} questions justes.`
+                        : `${savedAttempt.score}/${savedAttempt.total} questions justes — il en faut ${Math.ceil(
+                            savedAttempt.total * STARTER_PASS_RATIO - 1e-9
+                          )} pour réussir. Relis les corrections ci-dessus.`}
+                    </p>
                     <button
                       type="button"
-                      onClick={() => handleRetry(exercise.id)}
+                      onClick={() => handleRetry(exercise)}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
@@ -421,14 +525,30 @@ export const StarterExerciseView: React.FC<StarterExerciseViewProps> = ({
                     </button>
                   </div>
 
-                  <div className="rounded-lg bg-white/90 border border-slate-200 p-3.5">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                      Correction détaillée étape par étape
-                    </h3>
-                    <p className="text-sm text-slate-800 leading-relaxed whitespace-pre-line">
-                      {exercise.explanation}
-                    </p>
-                  </div>
+                  {savedAttempt.work && (
+                    <div className="rounded-lg bg-white/90 border border-slate-200 p-3.5">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                        Ton développement
+                      </h3>
+                      <p className="text-sm text-slate-800 font-mono leading-relaxed whitespace-pre-wrap">
+                        {savedAttempt.work}
+                      </p>
+                    </div>
+                  )}
+
+                  {exercise.takeaway && (
+                    <div className="flex items-start gap-2.5 rounded-lg bg-white/90 border border-slate-200 p-3.5">
+                      <Lightbulb className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                      <div>
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                          À retenir
+                        </h3>
+                        <p className="text-sm text-slate-800 leading-relaxed whitespace-pre-line">
+                          {exercise.takeaway}
+                        </p>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </section>

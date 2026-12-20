@@ -52,7 +52,7 @@ test('cours uniquement : aucune section de type exercice/TD/TP dans les matière
   }
 });
 
-test('quotas par matière : 10–20 QCM, exactement 10 QRO, exactement 2 démarrages sans aide', () => {
+test('quotas par matière : 10–20 QCM, exactement 10 QRO, au moins 3 exercices de démarrage complets', () => {
   for (const code of EXPECTED_SUBJECT_CODES) {
     const qcms = QUIZ_QUESTIONS.filter((q) => q.subjectCode === code);
     assert.ok(
@@ -63,31 +63,14 @@ test('quotas par matière : 10–20 QCM, exactement 10 QRO, exactement 2 démarr
     const qros = QRO_QUESTIONS.filter((q) => q.subjectCode === code);
     assert.equal(qros.length, 10, `${code} doit avoir exactement 10 QRO`);
 
+    // Le détail (nombre de questions, choix, corrections) est contrôlé dans starters.test.ts
     const starters = STARTER_EXERCISES.filter((s) => s.subjectCode === code);
-    assert.equal(starters.length, 2, `${code} doit avoir exactement 2 exercices de démarrage`);
-
+    assert.ok(starters.length >= 3, `${code} doit avoir au moins 3 exercices de démarrage`);
     for (const starter of starters) {
-      assert.equal(
-        starter.hint,
-        undefined,
-        `L'exercice de démarrage ${starter.id} ne doit contenir aucune aide (hint)`
+      assert.ok(
+        starter.questions.length >= 3,
+        `${starter.id} doit être un exercice complet (au moins 3 questions)`
       );
-      if (starter.answerType === 'choice') {
-        assert.ok(starter.choices && starter.choices.length === 4, `${starter.id} doit avoir 4 choix`);
-        assert.ok(
-          starter.expectedChoice && starter.choices.includes(starter.expectedChoice),
-          `${starter.id} expectedChoice absent des choix`
-        );
-      }
-      if (starter.answerType === 'number') {
-        assert.equal(typeof starter.expectedNumeric, 'number', `${starter.id} doit avoir expectedNumeric`);
-      }
-      if (starter.answerType === 'text') {
-        assert.ok(
-          starter.acceptedTexts && starter.acceptedTexts.length > 0,
-          `${starter.id} doit avoir acceptedTexts`
-        );
-      }
     }
   }
 });

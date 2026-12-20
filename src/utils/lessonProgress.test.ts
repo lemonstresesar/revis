@@ -45,11 +45,17 @@ const starters: StarterExercise[] = [0, 1].map((i) => ({
   subjectCode: 'GI 321',
   ueId: 'ue31',
   title: `S${i}`,
-  prompt: `P${i}`,
-  placeholder: '',
-  answerType: 'number',
-  expectedNumeric: i,
-  explanation: 'Exp',
+  statement: `Énoncé ${i}`,
+  questions: [
+    {
+      id: `st-${i}-q1`,
+      label: 'a)',
+      prompt: 'Question',
+      answerType: 'number',
+      expectedNumeric: i,
+      explanation: 'Exp',
+    },
+  ],
 }));
 
 test('lesson is not complete until all 4 gates are finished', () => {
@@ -86,7 +92,14 @@ test('lesson is not complete until all 4 gates are finished', () => {
   assert.equal(status.nextStep, 'starter');
 
   for (const s of starters) {
-    p.starterAttempts[s.id] = { answer: '0', isCorrect: true, submittedAt: '2026-12-19' };
+    p.starterAttempts[s.id] = {
+      answers: { [`${s.id}-q1`]: '0' },
+      results: { [`${s.id}-q1`]: true },
+      score: 1,
+      total: 1,
+      isCorrect: true,
+      submittedAt: '2026-12-19',
+    };
   }
   status = computeLessonMastery(subject, quizzes, qros, starters, p);
   assert.equal(status.isComplete, true);

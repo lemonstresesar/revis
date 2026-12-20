@@ -1,4 +1,8 @@
-import type { StarterExercise } from '../types/revision';
+import type { StarterExercise, StarterQuestion } from '../types/revision';
+import { evaluateExpression } from './calc';
+
+/** Part de questions justes pour considérer un exercice de démarrage comme réussi. */
+export const STARTER_PASS_RATIO = 0.7;
 
 export function normalizeTextAnswer(raw: string): string {
   return raw
@@ -8,70 +12,92 @@ export function normalizeTextAnswer(raw: string): string {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[’']/g, ' ')
     .replace(/\s+/g, ' ')
-    .replace(/[,;:!?]+$/g, '');
+    .replace(/[,;:!?.]+$/g, '');
 }
 
-export function parseNumericAnswer(raw: string): number | null {
-  const cleaned = raw
-    .trim()
-    .replace(/\s+/g, '')
-    .replace(/,/g, '.')
-    .replace(/fcfa|xaf|%|ms|s|bits\/s|mb\/s|octets?|h/gi, '');
-  if (!cleaned) return null;
-  if (/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(cleaned)) {
-    const [numStr, denStr] = cleaned.split('/');
-    const den = Number(denStr);
-    if (!Number.isFinite(den) || den === 0) return null;
-    return Number(numStr) / den;
+const TRAILING_UNIT =
+  /\s*(fcfa|f cfa|xaf|cfa|%|ms|s|h|bits\/s|mb\/s|octets?|jours?|etudiants?|iterations?|aretes?|sommets?)\s*$/i;
+
+/**
+ * Convertit une saisie en nombre. Accepte : virgule ou point décimal, espaces de milliers,
+ * signe moins typographique, fractions (3/4), unité finale, et expressions (24+18-9, sqrt(16)).
+ */
+export function parseNumericAnswer(raw: string, unit?: string): number | null {
+  let s = raw.trim().replace(/[−–—]/g, '-');
+  if (!s) return null;
+  if (unit) {
+    const escaped = unit.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    s = s.replace(new RegExp(`\\s*${escaped}\\s*$`, 'i'), '');
   }
-  const value = Number(cleaned);
-  return Number.isFinite(value) ? value : null;
+  s = s.replace(TRAILING_UNIT, '').trim();
+  if (!s) return null;
+
+  // Nombre simple avec espaces de milliers : « 8 445 000 », « 62,25 »
+  if (/^-?[\d\s\u00a0\u202f]+([.,]\d+)?$/.test(s)) {
+    const n = Number(s.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.'));
+    return Number.isFinite(n) ? n : null;
+  }
+
+  try {
+    return evaluateExpression(s);
+  } catch {
+    return null;
+  }
 }
 
-export function checkStarterAnswer(exercise: StarterExercise, rawAnswer: string): boolean {
-  if (!rawAnswer.trim()) return false;
+export function checkQuestionAnswer(question: StarterQuestion, rawAnswer: string): boolean {
+  if (!rawAnswer || !rawAnswer.trim()) return false;
 
-  if (exercise.answerType === 'choice') {
-    return rawAnswer.trim() === (exercise.expectedChoice ?? '').trim();
+  if (question.answerType === 'choice') {
+    return rawAnswer.trim() === (question.expectedChoice ?? '').trim();
   }
 
-  if (exercise.answerType === 'number') {
-    const parsed = parseNumericAnswer(rawAnswer);
-    if (parsed === null || exercise.expectedNumeric === undefined) return false;
-    const tol = exercise.numericTolerance ?? 0.01;
-    return Math.abs(parsed - exercise.expectedNumeric) <= tol;
+  if (question.answerType === 'number') {
+    const parsed = parseNumericAnswer(rawAnswer, question.unit);
+    if (parsed === null || question.expectedNumeric === undefined) return false;
+    const tol = question.numericTolerance ?? 0.01;
+    return Math.abs(parsed - question.expectedNumeric) <= tol + 1e-9;
   }
 
   const normalized = normalizeTextAnswer(rawAnswer);
   const compact = normalized.replace(/\s+/g, '');
-  return (exercise.acceptedTexts ?? []).some((candidate) => {
+  return (question.acceptedTexts ?? []).some((candidate) => {
     const normCand = normalizeTextAnswer(candidate);
     return normalized === normCand || compact === normCand.replace(/\s+/g, '');
   });
 }
 
-export interface StarterGradeResult {
-  isCorrect: boolean;
-  expectedDisplay: string;
+export function formatExpectedAnswer(question: StarterQuestion): string {
+  if (question.answerType === 'choice') return question.expectedChoice ?? '';
+  if (question.answerType === 'number') {
+    const num = String(question.expectedNumeric ?? '').replace('.', ',');
+    return question.unit ? `${num} ${question.unit}` : num;
+  }
+  return question.acceptedTexts?.[0] ?? '';
 }
 
-export function formatExpectedStarterAnswer(exercise: StarterExercise): string {
-  if (exercise.answerType === 'choice') {
-    return exercise.expectedChoice ?? '';
-  }
-  if (exercise.answerType === 'number') {
-    const num = exercise.expectedNumeric ?? '';
-    return exercise.unit ? `${num} ${exercise.unit}` : String(num);
-  }
-  return exercise.acceptedTexts?.[0] ?? '';
+export interface StarterGradeResult {
+  results: Record<string, boolean>;
+  score: number;
+  total: number;
+  isCorrect: boolean;
+}
+
+export function isStarterPassed(score: number, total: number): boolean {
+  return total > 0 && score / total >= STARTER_PASS_RATIO - 1e-9;
 }
 
 export function gradeStarterExercise(
   exercise: StarterExercise,
-  rawAnswer: string
+  answers: Record<string, string>
 ): StarterGradeResult {
-  return {
-    isCorrect: checkStarterAnswer(exercise, rawAnswer),
-    expectedDisplay: formatExpectedStarterAnswer(exercise),
-  };
+  const results: Record<string, boolean> = {};
+  let score = 0;
+  for (const question of exercise.questions) {
+    const ok = checkQuestionAnswer(question, answers[question.id] ?? '');
+    results[question.id] = ok;
+    if (ok) score += 1;
+  }
+  const total = exercise.questions.length;
+  return { results, score, total, isCorrect: isStarterPassed(score, total) };
 }

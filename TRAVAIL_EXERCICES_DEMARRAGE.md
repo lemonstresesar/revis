@@ -13,13 +13,14 @@ Objectif demandé : les exercices de démarrage doivent être **complets (plusie
 - [x] Données UE1 `src/data/starters_ue1.ts` (GI 321, GI 322A, GI 323, GI 343)
 - [x] Données UE2 `src/data/starters_ue2.ts` (GI 201, GI 202, GI 322B)
 - [x] Données UE3 `src/data/starters_ue3.ts` (GI 312, GI-GRT 312, GI 315, GI 333)
-- [ ] Vérification des données (test `src/data/starters.test.ts`, recalcul des réponses numériques)
-- [ ] `src/utils/starterCheck.ts` : notation par question + expressions de calcul
-- [ ] `src/utils/calc.ts` : calculatrice sécurisée (zone de calcul sur le site)
-- [ ] `src/components/StarterExerciseView.tsx` : exercice multi-questions, zone « Mon développement », calculatrice, correction étape par étape
-- [ ] `src/data/syllabus.test.ts` : quotas mis à jour (≥ 3 exercices/matière, ≥ 3 questions)
-- [ ] `src/utils/lessonProgress.ts`, `storage.ts`, tests : compatibilité nouveaux enregistrements
-- [ ] Build (`bun run build`) + `tsc --noEmit` + tests
+- [x] Test de structure `src/data/starters.test.ts` (44 exercices, 264 questions : 4 exercices × 6 questions par matière)
+- [ ] Recalcul INDÉPENDANT des réponses (numériques et choix) par UE — non fait à ce stade, risque d’erreurs de contenu
+- [x] `src/utils/starterCheck.ts` : notation par question + expressions de calcul
+- [x] `src/utils/calc.ts` (+ calc.test.ts) : calculatrice sécurisée (zone de calcul sur le site)
+- [x] `src/components/StarterExerciseView.tsx` + `ScratchCalculator.tsx` : exercice multi-questions, zone « Mon développement », calculatrice, correction étape par étape
+- [x] `src/data/syllabus.test.ts` : quotas mis à jour (≥ 3 exercices/matière, ≥ 3 questions)
+- [x] `lessonProgress` inchangé (compatible), test adapté
+- [x] Build OK ; tests OK sauf `storage.test.ts` (périmé, import `shouldShowWelcome` inexistant, déjà cassé avant) ; `tsc` : seules erreurs pré-existantes (storage.test, txtImporter)
 - [ ] Push GitHub
 
 ## Pour reprendre avec un autre assistant

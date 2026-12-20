@@ -555,7 +555,7 @@ export const STARTERS_UE2: StarterExercise[] = [
         expectedNumeric: 2,
         numericTolerance: 0,
         explanation:
-          '1. Définition : f[xᵢ, xⱼ] = (yⱼ − yᵢ) / (xⱼ − xᵢ).\n2. f[x₀, x₁] = (3 − 1) / (1 − 0) = 2.\nRésultat : 2.',
+          '1. Définition de la différence divisée d’ordre 1 : f[xᵢ, xⱼ] = (yⱼ − yᵢ) / (xⱼ − xᵢ), c’est-à-dire la pente de la droite passant par les deux points.\n2. Données : (x₀, y₀) = (0, 1) et (x₁, y₁) = (1, 3).\n3. Substitution : f[x₀, x₁] = (3 − 1) / (1 − 0) = 2 / 1 = 2.\nRésultat : f[x₀, x₁] = 2. Ce nombre est le coefficient de (x − x₀) dans le polynôme de Newton.',
       },
       {
         id: 'st-gi202-3-q2',
@@ -566,7 +566,7 @@ export const STARTERS_UE2: StarterExercise[] = [
         expectedNumeric: 5,
         numericTolerance: 0,
         explanation:
-          '1. f[x₁, x₂] = (y₂ − y₁) / (x₂ − x₁).\n2. Application : (13 − 3) / (3 − 1) = 10 / 2 = 5.\nRésultat : 5.',
+          '1. Même définition que pour f[x₀, x₁] : f[x₁, x₂] = (y₂ − y₁) / (x₂ − x₁).\n2. Données : (x₁, y₁) = (1, 3) et (x₂, y₂) = (3, 13). Attention : les abscisses ne sont pas équidistantes, l’écart vaut x₂ − x₁ = 3 − 1 = 2 et non 1.\n3. Substitution : f[x₁, x₂] = (13 − 3) / (3 − 1) = 10 / 2 = 5.\nRésultat : f[x₁, x₂] = 5. Cette valeur servira à calculer la différence divisée d’ordre 2 : f[x₀, x₁, x₂] = (5 − 2) / (3 − 0) = 1.',
       },
       {
         id: 'st-gi202-3-q3',

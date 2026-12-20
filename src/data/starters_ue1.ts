@@ -1743,9 +1743,10 @@ export const STARTERS_UE1: StarterExercise[] = [
         expectedNumeric: 36,
         numericTolerance: 0,
         explanation: L(
-          '1. Colis refusés = 18 % de 200 commandes = 0,18 × 200.',
-          '2. 200 × 0,18 = 36.',
-          'Résultat : 36 colis refusés.'
+          '1. Un pourcentage se convertit en facteur décimal : 18 % = 18 / 100 = 0,18.',
+          '2. Nombre de colis refusés = taux de refus × nombre de commandes en paiement à la livraison = 0,18 × 200.',
+          '3. Calcul : 200 × 0,18 = 200 × 0,2 − 200 × 0,02 = 40 − 4 = 36.',
+          'Résultat : 36 colis refusés. Ils seront à retourner au stock : le taux de refus est le principal coût caché du paiement à la livraison.'
         ),
       },
       {

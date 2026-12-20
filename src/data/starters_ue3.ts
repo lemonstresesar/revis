@@ -423,7 +423,7 @@ export const STARTERS_UE3: StarterExercise[] = [
         'Calculer le total sur 30 de l’idée C.',
         22,
         0,
-        '1. Notes de C : 3, 5, 3, 4, 2, 5.\n2. Calcul : 3 + 5 + 3 + 4 + 2 + 5 = 22.\nRésultat : C obtient 22/30.',
+        '1. Principe de la matrice de sélection : le total d’une idée est la somme de ses notes sur les 6 critères (chaque note est sur 5, donc le maximum est 30).\n2. On lit la colonne C : Importance 3, Clientèle 5, Valeur 3, Faisabilité 4, Différenciation 2, Potentiel économique 5.\n3. Calcul : 3 + 5 = 8 ; 8 + 3 = 11 ; 11 + 4 = 15 ; 15 + 2 = 17 ; 17 + 5 = 22.\nRésultat : C obtient 22/30.',
         { unit: '/30' }
       ),
       choiceQ(
@@ -1008,7 +1008,7 @@ export const STARTERS_UE3: StarterExercise[] = [
         'Calculer la fréquence fᵢ de la classe [40 ; 60[ (écrire la valeur décimale).',
         0.35,
         0.001,
-        '1. Fréquence : fᵢ = nᵢ / N.\n2. Calcul : f = 14 / 40 = 0,35.\nRésultat : 0,35, soit 35 % des étudiants.',
+        '1. Définition : la fréquence d’une classe est la part de l’effectif total qu’elle représente, fᵢ = nᵢ / N.\n2. Lecture du tableau : pour la classe [40 ; 60[, nᵢ = 14 ; l’effectif total est N = 40.\n3. Calcul : f = 14 / 40 = 0,35.\n4. Contrôle : la somme des fréquences de toutes les classes doit valoir 1 (4 + 10 + 14 + 8 + 4 = 40 et 40 / 40 = 1).\nRésultat : 0,35, soit 35 % des étudiants.',
         { placeholder: 'Ex. 0,25' }
       ),
       numQ(
@@ -1142,7 +1142,7 @@ export const STARTERS_UE3: StarterExercise[] = [
         'Calculer P(S ∩ F), la probabilité qu’un courriel soit un spam classé comme spam.',
         0.19,
         0.0005,
-        '1. P(S ∩ F) = P(F | S) × P(S).\n2. Calcul : 0,95 × 0,2 = 0,19.\nRésultat : P(S ∩ F) = 0,19.',
+        '1. Formule des probabilités composées : P(S ∩ F) = P(F | S) × P(S) (on commence par « être un spam », puis « être détecté »).\n2. Données de l’énoncé : P(S) = 0,2 et P(F | S) = 0,95.\n3. Calcul : 0,95 × 0,2 = 0,19.\nRésultat : P(S ∩ F) = 0,19, soit 19 % de tous les courriels reçus (spams correctement détectés).',
         { placeholder: 'Valeur décimale' }
       ),
       numQ(
