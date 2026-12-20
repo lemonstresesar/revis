@@ -101,27 +101,52 @@ export interface QroAttemptRecord {
   submittedAt: string;
 }
 
-export interface StarterExercise {
+/** Une question d’un exercice de démarrage (réponse numérique, texte court ou choix). */
+export interface StarterQuestion {
   id: string;
-  subjectCode: string;
-  ueId: UEId;
-  title: string;
+  /** Repère affiché devant la question : « a) », « b) », « 1) »… */
+  label: string;
   prompt: string;
-  context?: string;
-  placeholder: string;
+  placeholder?: string;
   answerType: 'number' | 'text' | 'choice';
   unit?: string;
+  /** Exactement 4 choix pour answerType === 'choice'. */
   choices?: string[];
   expectedNumeric?: number;
   numericTolerance?: number;
   acceptedTexts?: string[];
   expectedChoice?: string;
-  hint?: string;
+  /** Correction développée : formule, substitution, calcul pas à pas, résultat, piège. */
   explanation: string;
 }
 
+/** Exercice de démarrage complet : un énoncé commun puis plusieurs questions. */
+export interface StarterExercise {
+  id: string;
+  subjectCode: string;
+  ueId: UEId;
+  title: string;
+  /** Chapitre / notion travaillée (affiché sous le titre). */
+  topic?: string;
+  /** Énoncé commun à toutes les questions (situation, données). */
+  statement: string;
+  /** Bloc de données ou de code en police mono (trace Java, table, schéma…). */
+  context?: string;
+  questions: StarterQuestion[];
+  /** Méthode / réflexe à retenir, affiché après la correction. */
+  takeaway?: string;
+}
+
 export interface StarterAttemptRecord {
-  answer: string;
+  /** Réponse saisie pour chaque question (clé = id de la question). */
+  answers: Record<string, string>;
+  /** Résultat de chaque question (clé = id de la question). */
+  results: Record<string, boolean>;
+  /** Brouillon / développement rédigé par l’étudiant. */
+  work?: string;
+  score: number;
+  total: number;
+  /** true si l’exercice est réussi (score ≥ seuil de réussite). */
   isCorrect: boolean;
   submittedAt: string;
 }
