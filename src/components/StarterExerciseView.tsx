@@ -16,6 +16,7 @@ import { ALL_SUBJECTS, UES } from '../data/quizzesAndCards';
 import { getStarterExercisesForSubject, STARTER_EXERCISES } from '../data/starterExercises';
 import { StarterAttemptRecord, StarterExercise, StarterQuestion } from '../types/revision';
 import {
+  checkQuestionAnswer,
   formatExpectedAnswer,
   gradeStarterExercise,
   STARTER_PASS_RATIO,
@@ -64,6 +65,8 @@ export const StarterExerciseView: React.FC<StarterExerciseViewProps> = ({
   const [works, setWorks] = useState<Record<string, string>>({});
   const [editingIds, setEditingIds] = useState<Record<string, boolean>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
+  /** Verdict immédiat par question (bouton « Vérifier ») : true = juste, false = faux. */
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
 
   const stats = useMemo(() => {
     let submitted = 0;
@@ -82,7 +85,22 @@ export const StarterExerciseView: React.FC<StarterExerciseViewProps> = ({
     return { submitted, passed, total: exercises.length, questionsCorrect, questionsTotal };
   }, [exercises, starterAttempts]);
 
+  const checkOne = (exerciseId: string, question: StarterQuestion, value: string) => {
+    if (!value.trim()) {
+      setErrors((prev) => ({ ...prev, [exerciseId]: 'Écris une réponse avant de vérifier la question.' }));
+      return;
+    }
+    setChecked((prev) => ({ ...prev, [question.id]: checkQuestionAnswer(question, value) }));
+    setErrors((prev) => ({ ...prev, [exerciseId]: '' }));
+  };
+
   const setAnswer = (exerciseId: string, questionId: string, value: string) => {
+    setChecked((prev) => {
+      if (!(questionId in prev)) return prev;
+      const next = { ...prev };
+      delete next[questionId];
+      return next;
+    });
     setDrafts((prev) => ({
       ...prev,
       [exerciseId]: { ...(prev[exerciseId] ?? {}), [questionId]: value },
@@ -119,6 +137,11 @@ export const StarterExerciseView: React.FC<StarterExerciseViewProps> = ({
     };
 
     onSaveStarterAttempt(exercise.id, attempt);
+    setChecked((prev) => {
+      const next = { ...prev };
+      for (const q of exercise.questions) delete next[q.id];
+      return next;
+    });
     setEditingIds((prev) => ({ ...prev, [exercise.id]: false }));
     setErrors((prev) => ({ ...prev, [exercise.id]: '' }));
 
@@ -396,12 +419,15 @@ export const StarterExerciseView: React.FC<StarterExerciseViewProps> = ({
                 <ol className="space-y-5">
                   {exercise.questions.map((question) => {
                     const value = values[question.id] ?? '';
-                    const ok = savedAttempt?.results[question.id];
+                    const finalOk = savedAttempt?.results[question.id];
+                    const quickOk = checked[question.id];
+                    const ok = showResult ? finalOk : quickOk;
+                    const showFeedback = showResult || quickOk !== undefined;
                     return (
                       <li
                         key={question.id}
                         className={`rounded-xl border p-4 space-y-3 ${
-                          showResult
+                          showFeedback
                             ? ok
                               ? 'border-emerald-200 bg-emerald-50/40'
                               : 'border-rose-200 bg-rose-50/40'
@@ -415,18 +441,37 @@ export const StarterExerciseView: React.FC<StarterExerciseViewProps> = ({
                           <p className="text-sm sm:text-base text-slate-900 leading-relaxed whitespace-pre-line flex-1">
                             {question.prompt}
                           </p>
-                          {showResult &&
-                            (ok ? (
-                              <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" aria-label="Juste" />
-                            ) : (
-                              <XCircle className="w-5 h-5 text-rose-700 shrink-0" aria-label="Faux" />
-                            ))}
                         </div>
 
                         {renderQuestionInput(exercise, question, value, showResult)}
 
-                        {showResult && (
-                          <div className="space-y-2.5 animate-pop">
+                        {!showResult && (
+                          <button
+                            type="button"
+                            onClick={() => checkOne(exercise.id, question, value)}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-800 hover:bg-slate-50 transition cursor-pointer"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            Vérifier cette question
+                          </button>
+                        )}
+
+                        {showFeedback && (
+                          <div className="space-y-2.5 animate-pop" role="status">
+                            <p
+                              className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold ${
+                                ok ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'
+                              }`}
+                            >
+                              {ok ? (
+                                <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
+                              ) : (
+                                <XCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
+                              )}
+                              {ok
+                                ? 'Juste : ta réponse est correcte.'
+                                : 'Faux : ce que tu as répondu n’est pas correct. Voici la bonne réponse et la correction.'}
+                            </p>
                             <p className="text-xs text-slate-700">
                               Ta réponse :{' '}
                               <span className="font-mono font-semibold">
