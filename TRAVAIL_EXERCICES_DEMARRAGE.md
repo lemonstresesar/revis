@@ -33,5 +33,5 @@ Objectif demandé : les exercices de démarrage doivent être **complets (plusie
 3. Cocher ci-dessus au fur et à mesure.
 
 ## Points à trancher (non modifiés)
-- Numéro de la loi camerounaise sur le commerce électronique : le support GI 343 (et QCM/QRO/starters) cite « loi 2010/012, art. 30, 7 jours ouvrables », le PDF GI 315 donne 2010/021 pour le commerce électronique et 2010/012 pour la cybersécurité. À confirmer auprès de l’enseignant (st-gi343-4-q1, st-gi315-3).
+- Loi e-commerce — DÉCISION DE L’UTILISATEUR (2026-12-20) : on garde le support du cours (« loi 2010/012, art. 30, 7 jours ouvrables ») partout. Pour info, le texte officiel est la loi 2010/021 (art. 20, 15 jours à partir du lendemain de la réception) ; la 2010/012 porte sur la cybersécurité. Ne pas « corriger » sans nouvel accord.
 - `src/utils/storage.test.ts` est périmé (importe `shouldShowWelcome`, formats de progression obsolètes) : cassé avant ce travail, hors périmètre.
