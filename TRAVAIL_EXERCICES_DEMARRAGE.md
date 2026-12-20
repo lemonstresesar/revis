@@ -14,21 +14,24 @@ Objectif demandé : les exercices de démarrage doivent être **complets (plusie
 - [x] Données UE2 `src/data/starters_ue2.ts` (GI 201, GI 202, GI 322B)
 - [x] Données UE3 `src/data/starters_ue3.ts` (GI 312, GI-GRT 312, GI 315, GI 333)
 - [x] Test de structure `src/data/starters.test.ts` (44 exercices, 264 questions : 4 exercices × 6 questions par matière)
-- [ ] Recalcul INDÉPENDANT des réponses (numériques et choix) par UE :
-  - [x] GI 333 (24 questions) : toutes justes (relecture 2026-12-20), 1 formulation d’IC corrigée
-  - [ ] UE1 : GI 321, GI 322A, GI 323, GI 343 (96 questions → 4×24)
-  - [ ] UE2 : GI 201, GI 202, GI 322B (72 questions)
-  - [ ] UE3 : GI 312, GI-GRT 312, GI 315 (72 questions)
-  Méthode : résoudre chaque question soi-même (script bun) AVANT de lire expectedNumeric/explanation, puis comparer ; corriger dans src/data/starters_ue*.ts
+- [x] Recalcul INDÉPENDANT des 264 réponses (2026-12-20), aucune réponse attendue fausse :
+  - UE1 (96 q) : tolérance de st-gi343-2-q5 élargie (268 312,5 FCFA, arrondi au franc accepté)
+  - UE2 (72 q) : rien à corriger
+  - UE3 (96 q) : GI 333 (formulation d’IC), GI-GRT 312 (énoncé st-gi-grt-312-3 précisé)
+  Méthode : résolution indépendante (scripts bun, Java compilé et exécuté) puis comparaison
 - [x] `src/utils/starterCheck.ts` : notation par question + expressions de calcul
 - [x] `src/utils/calc.ts` (+ calc.test.ts) : calculatrice sécurisée (zone de calcul sur le site)
 - [x] `src/components/StarterExerciseView.tsx` + `ScratchCalculator.tsx` : exercice multi-questions, zone « Mon développement », calculatrice, correction étape par étape
 - [x] `src/data/syllabus.test.ts` : quotas mis à jour (≥ 3 exercices/matière, ≥ 3 questions)
 - [x] `lessonProgress` inchangé (compatible), test adapté
 - [x] Build OK ; tests OK sauf `storage.test.ts` (périmé, import `shouldShowWelcome` inexistant, déjà cassé avant) ; `tsc` : seules erreurs pré-existantes (storage.test, txtImporter)
-- [ ] Push GitHub
+- [x] Push GitHub (branche wip puis fusion dans main)
 
 ## Pour reprendre avec un autre assistant
 1. Lire ce fichier puis `git diff` / `git log`.
 2. Lancer `bun install`, puis `bun test` et `bunx tsc --noEmit` pour voir ce qui reste à corriger.
 3. Cocher ci-dessus au fur et à mesure.
+
+## Points à trancher (non modifiés)
+- Numéro de la loi camerounaise sur le commerce électronique : le support GI 343 (et QCM/QRO/starters) cite « loi 2010/012, art. 30, 7 jours ouvrables », le PDF GI 315 donne 2010/021 pour le commerce électronique et 2010/012 pour la cybersécurité. À confirmer auprès de l’enseignant (st-gi343-4-q1, st-gi315-3).
+- `src/utils/storage.test.ts` est périmé (importe `shouldShowWelcome`, formats de progression obsolètes) : cassé avant ce travail, hors périmètre.

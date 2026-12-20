@@ -1620,13 +1620,13 @@ export const STARTERS_UE1: StarterExercise[] = [
         answerType: 'number',
         unit: 'FCFA',
         expectedNumeric: 268312.5,
-        numericTolerance: 0.01,
+        numericTolerance: 0.5,
         explanation: L(
           '1. Prix HT remisé : 225 000 FCFA.',
           '2. TVA = 225 000 × 0,1925 = 43 312,5 (225 000 × 0,19 = 42 750 ; 225 000 × 0,0025 = 562,5 ; somme : 43 312,5).',
           '3. TTC = 225 000 + 43 312,5 = 268 312,5.',
           '4. Vérification : 225 000 × 1,1925 = 268 312,5.',
-          'Résultat : 268 312,5 FCFA TTC.'
+          'Résultat : 268 312,5 FCFA TTC (un arrondi au franc, 268 313 FCFA, est accepté).'
         ),
       },
       {

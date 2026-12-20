@@ -540,7 +540,7 @@ export const STARTERS_UE3: StarterExercise[] = [
       '1. Adoption massive du paiement mobile par les 18-35 ans.\n' +
       '2. Entrée en vigueur d’une loi sur la protection des données personnelles.\n' +
       '3. Un opérateur télécom unique fournit la connexion de la startup.\n' +
-      '4. Une grande banque lance son propre portefeuille électronique.\n' +
+      '4. Une grande banque, jusque-là absente du paiement mobile, lance son propre portefeuille électronique.\n' +
       '5. Les commerçants partenaires exigent des commissions plus faibles.\n' +
       '6. Baisse du prix des smartphones d’entrée de gamme.\n' +
       '7. L’équipe compte trois développeurs expérimentés en sécurité.',
