@@ -308,7 +308,7 @@ export function CoursesView({
       onClick: () => onOpenEvalTab(subject.code, 'qro'),
     },
     {
-      label: 'Démarrage (2)',
+      label: `Démarrage (${mastery.startersTotal})`,
       value: `${mastery.startersCompleted}/${mastery.startersTotal}`,
       done: mastery.isStarterDone,
       icon: PenTool,
@@ -451,7 +451,7 @@ export function CoursesView({
               ) : mastery.isComplete ? (
                 <span className="inline-flex items-center gap-1.5 text-amber-700">
                   <AlertTriangle className="h-4 w-4" />
-                  Parcours complété — à consolider (seuil 60 % requis)
+                  Parcours complété — à consolider (QCM/QRO ≥ 60 %, démarrage ≥ 70 %)
                 </span>
               ) : (
                 <span>

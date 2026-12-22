@@ -11,6 +11,7 @@ import {
 import {
   ALL_SUBJECTS,
   ARCHIVE_DOCUMENTS,
+  QRO_QUESTIONS,
   QUIZ_QUESTIONS,
 } from './data/quizzesAndCards';
 import type {
@@ -176,15 +177,13 @@ export default function App() {
   };
 
   const handleResetSubjectQro = (subjectCode: string) => {
+    const idsToRemove = new Set(
+      QRO_QUESTIONS.filter((q) => q.subjectCode === subjectCode).map((q) => q.id)
+    );
     setProgress((prev) => {
       const qroAttempts: Record<string, QroAttemptRecord> = {};
-      const prefix = `${subjectCode.toLowerCase().replace(/[^a-z0-9]/g, '')}-qro-`;
       for (const [id, att] of Object.entries(prev.qroAttempts)) {
-        const lower = id.toLowerCase();
-        if (
-          !lower.startsWith(prefix) &&
-          !lower.includes(subjectCode.toLowerCase().replace(/\s+/g, '-'))
-        ) {
+        if (!idsToRemove.has(id)) {
           qroAttempts[id] = att;
         }
       }
@@ -431,7 +430,8 @@ export default function App() {
       <footer className="hidden border-t border-slate-200 bg-white md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 text-xs text-slate-500">
           <span>
-            DUT 2 Génie Informatique — IUT de Douala · {ARCHIVE_DOCUMENTS.length} supports PDF
+            DUT 2 Génie Informatique — IUT de Douala ·{' '}
+            {ARCHIVE_DOCUMENTS.filter((doc) => Boolean(doc.pdfUrl)).length} supports PDF
           </span>
           <span>
             Cours uniquement · QCM, QRO et exercices de démarrage corrigés hors ligne

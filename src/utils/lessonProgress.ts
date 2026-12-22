@@ -6,10 +6,11 @@ import type {
   StarterExercise,
   Subject,
 } from '../types/revision';
+import { isValidStarterAttempt } from './starterCheck';
 
 export const MIN_QCM_REQUIRED = 10;
 export const QRO_REQUIRED = 10;
-export const STARTER_REQUIRED = 2;
+export const STARTER_REQUIRED = 4;
 
 export function computeLessonMastery(
   subject: Subject,
@@ -58,7 +59,7 @@ export function computeLessonMastery(
   let startersPassed = 0;
   for (const ex of subjectStarters) {
     const attempt = progress.starterAttempts[ex.id];
-    if (attempt) {
+    if (isValidStarterAttempt(attempt)) {
       startersCompleted += 1;
       if (attempt.isCorrect) startersPassed += 1;
     }

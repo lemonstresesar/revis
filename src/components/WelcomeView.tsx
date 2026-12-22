@@ -43,7 +43,7 @@ export function WelcomeView({
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
             Tout le contenu provient exclusivement des parties cours de vos{' '}
             <strong className="font-semibold text-slate-900">
-              {ARCHIVE_DOCUMENTS.length} supports PDF
+              {ARCHIVE_DOCUMENTS.filter((d) => Boolean(d.pdfUrl)).length} supports PDF
             </strong>{' '}
             ({ALL_SUBJECTS.length} matières). Chaque leçon suit un parcours complet corrigé
             sur place avant d’être marquée comprise.
@@ -66,7 +66,7 @@ export function WelcomeView({
                 2. QCM (min 10)
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                {QUIZ_QUESTIONS.length} questions claires et expliquées (12 à 14 par matière).
+                {QUIZ_QUESTIONS.length} questions claires et expliquées (12 à 15 par matière).
               </p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
@@ -81,10 +81,10 @@ export function WelcomeView({
             <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
               <PenTool className="h-5 w-5 text-emerald-600" />
               <h2 className="mt-2.5 text-sm font-bold text-slate-900">
-                4. Démarrage (2 / leçon)
+                4. Démarrage (4 / leçon)
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                {STARTER_EXERCISES.length} exercices faits à la main, sans aide, corrigés après envoi.
+                {STARTER_EXERCISES.length} exercices complets faits sans aide, avec calculatrice et correction détaillée.
               </p>
             </div>
           </div>

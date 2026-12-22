@@ -24,15 +24,16 @@ const EXPECTED_SUBJECT_CODES = [
   'GI-GRT 312',
   'GI 315',
   'GI 333',
+  'GI 332',
 ];
 
-test('structure des UEs et des 11 matières DUT 2 GI', () => {
+test('structure des UEs et des 12 matières DUT 2 GI', () => {
   assert.equal(UES.length, 3);
   assert.deepEqual(
     UES.map((u) => u.subjectCodes.length),
-    [4, 3, 4]
+    [4, 3, 5]
   );
-  assert.equal(ALL_SUBJECTS.length, 11);
+  assert.equal(ALL_SUBJECTS.length, 12);
   assert.deepEqual(
     ALL_SUBJECTS.map((s) => s.code),
     EXPECTED_SUBJECT_CODES
@@ -116,14 +117,14 @@ test('aucune mention de Python dans tout le dossier src/data/', () => {
   }
 });
 
-test('les 28 PDF d’archives pointent vers des fichiers existants sous public/assets/aistudio/', () => {
-  assert.equal(ARCHIVE_DOCUMENTS.length, 28, 'Les 28 PDF importés doivent tous être référencés');
-  for (const doc of ARCHIVE_DOCUMENTS) {
-    assert.ok(
-      doc.pdfUrl.startsWith('/assets/aistudio/'),
-      `URL invalide pour ${doc.id}: ${doc.pdfUrl}`
-    );
-    const relativePath = path.join('public', doc.pdfUrl.replace(/^\//, ''));
+test('tous les PDF liés dans les archives existent sous public/assets/aistudio/', () => {
+  assert.equal(ARCHIVE_DOCUMENTS.length, 29, 'Les 29 entrées de supports doivent être référencées');
+  const linkedDocs = ARCHIVE_DOCUMENTS.filter((doc) => Boolean(doc.pdfUrl));
+  assert.equal(linkedDocs.length, 28, 'Les 28 PDF présents doivent tous avoir un lien valide');
+  for (const doc of linkedDocs) {
+    const url = doc.pdfUrl as string;
+    assert.ok(url.startsWith('/assets/aistudio/'), `URL invalide pour ${doc.id}: ${url}`);
+    const relativePath = path.join('public', url.replace(/^\//, ''));
     assert.ok(
       fs.existsSync(path.resolve(process.cwd(), relativePath)),
       `Fichier PDF introuvable: ${relativePath}`

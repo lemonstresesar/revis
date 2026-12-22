@@ -16,6 +16,7 @@ import { ALL_SUBJECTS, QRO_QUESTIONS, QUIZ_QUESTIONS, UES } from '../data/quizze
 import { STARTER_EXERCISES } from '../data/starterExercises';
 import { EvalTab, QroAttemptRecord, StarterAttemptRecord, UEId } from '../types/revision';
 import { MIN_QCM_REQUIRED } from '../utils/lessonProgress';
+import { isValidStarterAttempt } from '../utils/starterCheck';
 import { QroView } from './QroView';
 import { StarterExerciseView } from './StarterExerciseView';
 
@@ -109,7 +110,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const starterCount = useMemo(
     () =>
       STARTER_EXERCISES.filter(
-        (ex) => ex.subjectCode === activeSubject.code && Boolean(starterAttempts[ex.id])
+        (ex) => ex.subjectCode === activeSubject.code && isValidStarterAttempt(starterAttempts[ex.id])
       ).length,
     [activeSubject.code, starterAttempts]
   );

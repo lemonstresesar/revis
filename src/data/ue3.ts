@@ -800,4 +800,254 @@ export const UE3_SUBJECTS: Subject[] = [
       },
     ],
   },
+  {
+    id: 'gi-332',
+    code: 'GI 332',
+    title: 'Comptabilité et méthodes de gestion',
+    shortTitle: 'Compta & Gestion',
+    ueId: 'ue33',
+    ueCode: 'UE 3',
+    credits: 3,
+    hasLab: 'ohada-balance',
+    tagline: 'Droit comptable OHADA (AUDCIF révisé 2017), flux économiques, bilan, comptes et partie double, livres comptables (journal, grand livre, balance).',
+    objectives: [
+      'Connaître le cadre juridique du droit comptable OHADA (AUDCIF, SYSCOHADA révisé, postulats et conventions).',
+      'Analyser les flux économiques en termes d’origine (ressource) et de destination (emploi).',
+      'Présenter un bilan OHADA, vérifier l’égalité Actif = Passif, calculer le résultat, la situation nette et la valeur d’un fonds de commerce.',
+      'Maîtriser le fonctionnement des comptes, le principe de la partie double et la tenue des livres comptables obligatoires.',
+    ],
+    sections: [
+      {
+        id: 'gi332-s1',
+        title: '1. Introduction générale : rôle et histoire de la comptabilité',
+        kind: 'cours',
+        summary: 'Définition selon l’article 1 de l’AUDCIF, double utilité de l’information financière et naissance de la partie double (Luca Pacioli).',
+        blocks: [
+          {
+            kind: 'text',
+            title: 'Cadre de l’article 1 de l’AUDCIF',
+            body: 'Toute entité soumise à l’Acte Uniforme relatif au Droit Comptable et à l’Information Financière (AUDCIF) doit mettre en place une comptabilité financière pour l’information externe et pour son propre usage. Elle classe, saisit et enregistre les opérations entraînant des mouvements de valeur traitées avec des tiers ou constatées dans sa gestion interne, afin de fournir les redditions de comptes et les informations nécessaires aux utilisateurs.',
+          },
+          {
+            kind: 'callout',
+            title: 'Définition officielle',
+            callout: {
+              tone: 'info',
+              text: 'La comptabilité est un système d’organisation de l’information financière qui permet de saisir, de classer et d’enregistrer les données de base chiffrées, et de fournir après traitement approprié un ensemble d’informations conforme aux besoins des divers utilisateurs intéressés.',
+            },
+          },
+          {
+            kind: 'list',
+            title: 'Deux utilités principales',
+            items: [
+              'Aide à la décision d’investissement (allocation des ressources).',
+              'Reddition des comptes des activités commerciales (rôle contractuel et contrôle a posteriori au profit du chef d’entité et des tiers).',
+            ],
+          },
+          {
+            kind: 'text',
+            title: 'Repère historique',
+            body: 'D’abord tenue en partie simple (dépenses et recettes avec un solde), la comptabilité en partie double est apparue à Gênes vers 1340 puis a été formalisée par le mathématicien Luca Pacioli dans son ouvrage Tractatus paru à Venise en 1494.',
+          },
+        ],
+      },
+      {
+        id: 'gi332-s2',
+        title: '2. Le droit comptable et le plan comptable OHADA',
+        kind: 'cours',
+        summary: 'Révision de l’AUDCIF (2017), SYSCOHADA révisé, postulats comptables et conventions comptables guidant les états financiers.',
+        blocks: [
+          {
+            kind: 'list',
+            title: 'Évolution du cadre juridique OHADA',
+            items: [
+              'Acte uniforme initial adopté le 24 mars 2000 : entré en vigueur le 1er janvier 2001 pour les comptes personnels et en 2002 pour les comptes consolidés.',
+              'Révision adoptée le 26 janvier 2017 à Brazzaville (Congo) et publiée au Journal Officiel le 15 février 2017.',
+              'Entrée en vigueur du texte révisé : 1er janvier 2018 pour les comptes personnels et sociaux, et 1er janvier 2019 pour les comptes consolidés, combinés et états financiers en normes IFRS.',
+              'Le nouvel AUDCIF comprend en annexe le SYSCOHADA révisé : Plan Comptable Général OHADA (PCGO), dispositif des comptes consolidés et combinés, et guides d’application.',
+            ],
+          },
+          {
+            kind: 'table',
+            title: 'Les 5 postulats comptables du SYSCOHADA révisé',
+            table: {
+              headers: ['Postulat', 'Signification'],
+              rows: [
+                ['Postulat de l’entité', 'Seules les transactions de l’entité — et non celles de ses partenaires ou propriétaires — entrent dans les états financiers.'],
+                ['Comptabilité d’engagement (ou d’exercice)', 'Les opérations sont enregistrées au moment où elles se produisent et non lors de leur encaissement ou paiement.'],
+                ['Spécialisation des exercices', 'La vie de l’entité est découpée en exercices ; on rattache à chacun tous les produits et charges qui le concernent.'],
+                ['Permanence des méthodes', 'Les règles d’évaluation et de présentation sont maintenues d’un exercice à l’autre pour permettre la comparabilité.'],
+                ['Prééminence de la réalité économique sur l’apparence juridique', 'Le traitement comptable privilégie la substance économique de l’opération lorsqu’elle diverge de sa forme juridique.'],
+              ],
+            },
+          },
+          {
+            kind: 'list',
+            title: 'Les 5 conventions comptables',
+            items: [
+              'Coût historique.',
+              'Prudence.',
+              'Régularité et transparence.',
+              'Correspondance bilan de clôture — bilan d’ouverture.',
+              'Importance significative.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'gi332-s3',
+        title: '3. Le fonctionnement de l’entité : flux, emplois et ressources',
+        kind: 'cours',
+        summary: 'Typologie des flux économiques (réels, de service, financiers), schématisation Origine → Destination et égalité Ressource = Emploi.',
+        blocks: [
+          {
+            kind: 'text',
+            title: 'Notion de flux économique',
+            body: 'L’activité de l’entité génère des échanges avec l’extérieur (fournisseurs, clients, organismes financiers, État) et des mouvements internes qui modifient sa situation patrimoniale. Un flux économique désigne tout mouvement de biens, de services ou de monnaie entre l’entité et les tiers ou à l’intérieur de l’entité.',
+          },
+          {
+            kind: 'list',
+            title: 'Classification selon la nature du flux',
+            items: [
+              'Flux réels : mouvements de biens ou marchandises achetés (entrants) puis revendus (sortants).',
+              'Flux de services : services achetés ou vendus par l’entité.',
+              'Flux financiers : contrepartie monétaire d’un flux réel ou de service (espèces, chèque, virement, créance/dette).',
+            ],
+          },
+          {
+            kind: 'formula',
+            title: 'Schématisation et règle d’équilibre',
+            formula: 'Origine (A : Ressource)  ────►  Destination (B : Emploi)\nPour toute opération : Ressource = Emploi',
+            body: 'Toute transaction entre deux agents économiques donne naissance à deux flux de sens contraire et de même valeur. L’origine (ressource) indique le moyen de financement ; la destination (emploi) indique l’utilisation de cette ressource.',
+          },
+        ],
+      },
+      {
+        id: 'gi332-s4',
+        title: '4. Le bilan OHADA et l’acquisition d’un fonds de commerce',
+        kind: 'cours',
+        summary: 'Patrimoine, actif et passif, égalité fondamentale, résultat, situation nette et valorisation d’un fonds de commerce.',
+        blocks: [
+          {
+            kind: 'list',
+            title: 'Structure et définitions',
+            items: [
+              'Le bilan est le tableau représentatif de la situation patrimoniale de l’entité à un moment donné. Il synthétise les cycles d’investissement, d’exploitation et de financement.',
+              'Actif (partie gauche) : récapitule les biens et créances (emplois des ressources).',
+              'Passif (partie droite) : indique l’origine des fonds utilisés (ressources : capitaux propres et dettes).',
+            ],
+          },
+          {
+            kind: 'formula',
+            title: 'Équations fondamentales du bilan',
+            formula: 'TOTAL ACTIF = TOTAL PASSIF\nRésultat = Total Biens − (Capital + Dettes)\nSituation Nette (S.N.) = Biens − Dettes (hors capital) = Capital ± Résultat',
+            body: 'À la création (bilan d’ouverture), aucun résultat n’existe encore : Capital = Total Biens − Dettes. En fin d’exercice, un résultat positif est un bénéfice, un résultat négatif est une perte.',
+          },
+          {
+            kind: 'table',
+            title: 'Exemples de classement Actif / Passif',
+            table: {
+              headers: ['Côté du bilan', 'Postes courants du cours'],
+              rows: [
+                ['Actif (Emplois)', 'Terrains, Bâtiments / Constructions, Matériel de transport, Matériel informatique, Mobilier de bureau, Fonds/Clientèle, Titres de participation, Prêts, Marchandises, Produits finis, Clients, Titres de placement, Banque, CCP, Caisse'],
+                ['Passif (Ressources)', 'Capital, Réserves, Résultat (+ ou −), Emprunts à long terme, Fournisseurs, État, Dettes envers les organismes sociaux'],
+              ],
+            },
+          },
+          {
+            kind: 'list',
+            title: 'Acquisition d’un fonds de commerce',
+            items: [
+              'Le prix de reprise (valeur nette du fonds) est la différence entre le total des éléments d’actif repris (biens et créances) et le total des dettes reprises.',
+              'La partie réglée au comptant constitue un décaissement non récurrent.',
+              'La partie à crédit s’enregistre au compte 1682 si elle est matérialisée par des billets de fonds, ou au compte 484 si elle n’est pas matérialisée par des billets de fonds.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'gi332-s5',
+        title: '5. Le compte et le principe de la partie double',
+        kind: 'cours',
+        summary: 'Tracés d’un compte, règles de débit/crédit pour l’actif et le passif, calcul et placement du solde, et réciprocité de la partie double.',
+        blocks: [
+          {
+            kind: 'text',
+            title: 'Définition du compte',
+            body: 'Le compte est un tableau à deux parties regroupant par nature les opérations de l’entité au fur et à mesure qu’elles surviennent. Par convention, la partie gauche s’appelle Débit et la partie droite s’appelle Crédit. Chaque côté mentionne la date, le libellé (résumé de l’opération) et le montant.',
+          },
+          {
+            kind: 'list',
+            title: 'Les quatre tracés présentés dans le cours',
+            items: [
+              'Compte classique (présentation détaillée) : colonnes Dates, Libellés, Montants séparées pour Débit et Crédit.',
+              'Compte à colonnes mariées : dates et libellés communs, colonnes Montants (D/C) et Soldes (D/C).',
+              'Compte à colonnes mariées avec cumul et solde : ajoute les colonnes Cumul (D/C).',
+              'Compte schématique (compte en T) : forme simplifiée « D  N° Compte  C ».',
+            ],
+          },
+          {
+            kind: 'table',
+            title: 'Règles de fonctionnement des comptes de bilan',
+            table: {
+              headers: ['Catégorie', 'Augmentation', 'Diminution'],
+              rows: [
+                ['Comptes d’Actif (Emplois)', 'Débit (gauche)', 'Crédit (droite)'],
+                ['Comptes du Passif (Ressources)', 'Crédit (droite)', 'Débit (gauche)'],
+              ],
+            },
+          },
+          {
+            kind: 'formula',
+            title: 'Solde d’un compte et principe de la partie double',
+            formula: 'Solde = Total fort − Total faible = Total Débit − Total Crédit\nPartie double : Somme des comptes débités = Somme des comptes crédités (Total Débits = Total Crédits)',
+            body: 'Solde débiteur si Total Débit > Total Crédit ; créditeur si Total Crédit > Total Débit ; nul si égalité. À l’ouverture (solde initial), le solde se place de son côté naturel. À la clôture, il s’inscrit du côté le plus faible pour équilibrer le compte.',
+          },
+        ],
+      },
+      {
+        id: 'gi332-s6',
+        title: '6. Les livres comptables obligatoires (Journal, Grand Livre, Balance)',
+        kind: 'cours',
+        summary: 'Obligations de l’article 19 de l’AUDCIF révisé : journal (NCD/NCC, TVA 19,25 %), grand livre et balance à 4 ou 6 colonnes.',
+        blocks: [
+          {
+            kind: 'list',
+            title: 'Les quatre livres obligatoires (art. 19 de l’AUDCIF révisé 2017)',
+            items: [
+              'Le livre journal.',
+              'Le grand livre.',
+              'La balance générale.',
+              'Le livre d’inventaire.',
+            ],
+          },
+          {
+            kind: 'list',
+            title: 'Le Livre Journal',
+            items: [
+              'Registre chronologique et quotidien tenu sans blanc, sans surcharge ni altération.',
+              'Rôles : répondre à une exigence légale, analyser chaque opération (comptes débités et crédités), prévenir erreurs et fraudes, vérifier la partie double.',
+              'Colonnes : marge, NCD (numéro de compte débité), NCC (numéro de compte crédité), espace date/intitulés/libellé, MD (montant débité) et MC (montant crédité).',
+              'Article simple (1 compte débité, 1 compte crédité) vs article composé (plusieurs comptes débités et/ou crédités). Les totaux MD et MC en bas de page doivent être égaux.',
+            ],
+          },
+          {
+            kind: 'code',
+            title: 'Exemple du cours : achat de marchandises à crédit avec TVA (19,25 %)',
+            code: 'Montant HT  = 700 000 FCFA\nTVA 19,25 % = 700 000 × 19,25 % = 134 750 FCFA\nNet à payer = 700 000 + 134 750 = 834 750 FCFA\n\n────────── 26/03/N ──────────\n601       Achat de marchandises               700 000\n4452      État, TVA récupérable               134 750\n    4011      Fournisseurs                             834 750\n(Facture n°…)',
+          },
+          {
+            kind: 'list',
+            title: 'Le Grand Livre et la Balance',
+            items: [
+              'Le Grand Livre (G.L.) regroupe l’ensemble des comptes ouverts dans l’entité, alimentés par report depuis le journal. Formes possibles : registre cousu (coursu), feuillets mobiles ou comptes en T.',
+              'La Balance récapitule à une date donnée tous les comptes, leurs mouvements débit/crédit depuis le début de la période et leurs soldes. Elle vérifie le report exact du journal vers le grand livre et donne une vue générale de la situation.',
+              'Balance à 4 colonnes : Dates, Intitulés, Montants (D/C), Soldes (D/C).',
+              'Balance à 6 colonnes : ajoute Soldes d’ouverture (D/C) avant Mouvements de la période (D/C) et Soldes (D/C).',
+            ],
+          },
+        ],
+      },
+    ],
+  },
 ];

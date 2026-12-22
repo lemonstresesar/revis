@@ -577,4 +577,146 @@ export const QRO_UE3: QroQuestion[] = [
       { label: 'Interprétation du niveau de confiance 1 − α', keywords: ['probabilite 1', 'niveau de confiance', 'contient', 'contienne'] },
     ],
   },
+
+  // ======================== GI 332 — Comptabilité et méthodes de gestion (10) ========================
+  {
+    id: 'qro-gi332-1',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    prompt:
+      'Définissez la comptabilité financière selon l’article 1 de l’AUDCIF et précisez ses deux utilités principales.',
+    modelAnswer:
+      'La comptabilité est un système d’organisation de l’information financière permettant de saisir, classer et enregistrer les données de base chiffrées, puis de fournir après traitement approprié un ensemble d’informations conforme aux besoins des utilisateurs intéressés. Ses deux utilités principales sont l’aide à la décision d’investissement (allocation des ressources) et la reddition des comptes des activités commerciales (rôle contractuel et contrôle a posteriori).',
+    keyConcepts: [
+      { label: 'Saisir, classer et enregistrer les données', keywords: ['saisir', 'classer', 'enregistrer', 'chiffrees'] },
+      { label: 'Aide à la décision d’investissement', keywords: ['decision', 'investissement', 'allocation'] },
+      { label: 'Reddition des comptes / contrôle', keywords: ['reddition', 'controle', 'contractuel', 'utilisateurs'] },
+    ],
+  },
+  {
+    id: 'qro-gi332-2',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    prompt:
+      'Citez les dates clés de l’AUDCIF révisé (2017) et ce que comprend le SYSCOHADA révisé.',
+    modelAnswer:
+      'L’Acte uniforme initial date du 24 mars 2000 (en vigueur en 2001/2002). Il a été révisé le 26 janvier 2017 à Brazzaville et publié au JO le 15 février 2017, pour entrer en vigueur le 1er janvier 2018 (comptes personnels/sociaux) et le 1er janvier 2019 (comptes consolidés, combinés et IFRS). Le SYSCOHADA révisé comprend le Plan Comptable Général OHADA (PCGO), le dispositif des comptes consolidés et combinés, et ses guides d’application.',
+    keyConcepts: [
+      { label: 'Révision à Brazzaville en janvier 2017', keywords: ['2017', 'brazzaville', '26 janvier', '15 fevrier'] },
+      { label: 'Entrée en vigueur 2018 / 2019', keywords: ['2018', '2019', 'comptes personnels', 'consolides'] },
+      { label: 'PCGO et guides d’application', keywords: ['pcgo', 'plan comptable', 'syscohada', 'guide'] },
+    ],
+  },
+  {
+    id: 'qro-gi332-3',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    prompt:
+      'Distinguez les postulats comptables des conventions comptables dans le SYSCOHADA révisé en donnant des exemples de chaque catégorie.',
+    modelAnswer:
+      'Les postulats définissent le champ du modèle comptable (principes acceptés sans démonstration) : entité, comptabilité d’engagement, spécialisation des exercices, permanence des méthodes et prééminence de la réalité économique sur l’apparence juridique. Les conventions guident l’évaluation et la présentation des états financiers : coût historique, prudence, régularité et transparence, correspondance bilan clôture–bilan ouverture et importance significative.',
+    keyConcepts: [
+      { label: 'Postulats : champ du modèle comptable', keywords: ['entite', 'engagement', 'specialisation', 'permanence', 'realite economique'] },
+      { label: 'Conventions : évaluation et présentation', keywords: ['cout historique', 'prudence', 'regularite', 'transparence', 'importance significative'] },
+      { label: 'Distinction de rôle entre postulats et conventions', keywords: ['postulat', 'convention', 'evaluation', 'presentation', 'champ'] },
+    ],
+  },
+  {
+    id: 'qro-gi332-4',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    prompt:
+      'Qu’est-ce qu’un flux économique ? Classez les trois types de flux selon leur nature et reliez origine/destination aux notions de ressource et d’emploi.',
+    modelAnswer:
+      'Un flux économique est tout mouvement de biens, de services ou de monnaie entre l’entité et les tiers ou à l’intérieur de l’entité. On distingue les flux réels (biens/marchandises), les flux de services (prestations) et les flux financiers (contrepartie monétaire). Dans le schéma Origine → Destination, l’origine correspond à la ressource (moyen de financement) et la destination à l’emploi (utilisation), avec toujours Ressource = Emploi.',
+    keyConcepts: [
+      { label: 'Flux réels, de services et financiers', keywords: ['reels', 'services', 'financiers'] },
+      { label: 'Origine = ressource', keywords: ['origine', 'ressource', 'financement'] },
+      { label: 'Destination = emploi (équilibre)', keywords: ['destination', 'emploi', 'utilisation', 'egale'] },
+    ],
+  },
+  {
+    id: 'qro-gi332-5',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    prompt:
+      'Définissez le bilan comptable, ses deux grandes masses et son égalité fondamentale.',
+    modelAnswer:
+      'Le bilan est un tableau représentatif de la situation patrimoniale de l’entité à un moment donné. Il comprend à gauche l’actif (biens et créances, qui représentent l’emploi des ressources) et à droite le passif (capitaux propres et dettes, qui représentent l’origine des fonds ou ressources). Ils expriment deux aspects d’une même réalité économique : Total Actif = Total Passif.',
+    keyConcepts: [
+      { label: 'Situation patrimoniale à une date donnée', keywords: ['patrimoniale', 'patrimoine', 'moment donne', 'tableau'] },
+      { label: 'Actif = biens et créances (emplois)', keywords: ['actif', 'biens', 'creances', 'emplois', 'gauche'] },
+      { label: 'Passif = ressources / Total Actif = Total Passif', keywords: ['passif', 'ressources', 'droite', 'total actif', 'total passif'] },
+    ],
+  },
+  {
+    id: 'qro-gi332-6',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    prompt:
+      'Donnez les formules du résultat de l’exercice et de la situation nette (deux façons de la calculer).',
+    modelAnswer:
+      'Le résultat de fin d’exercice vaut : Résultat = Total Biens − (Capital + Dettes). La situation nette (patrimoine net évalué) se calcule de deux façons équivalentes : Situation nette = Biens − Dettes (hors capital), ou Situation nette = Capital + Résultat (bénéfice) / Capital − Résultat (perte).',
+    keyConcepts: [
+      { label: 'Résultat = Biens − (Capital + Dettes)', keywords: ['resultat', 'biens', 'capital', 'dettes'] },
+      { label: 'Situation nette = Biens − Dettes', keywords: ['situation nette', 'biens', 'dettes', 'hors capital'] },
+      { label: 'Situation nette = Capital ± Résultat', keywords: ['capital', 'benefice', 'perte', 'plus ou moins'] },
+    ],
+  },
+  {
+    id: 'qro-gi332-7',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    prompt:
+      'Comment détermine-t-on le montant à payer lors de l’acquisition d’un fonds de commerce et quels comptes utilise-t-on pour la partie à crédit ?',
+    modelAnswer:
+      'La valeur nette du fonds de commerce (montant dû au cédant) est égale à la différence entre le total des éléments d’actif repris (biens et créances) et le total des dettes reprises. La partie réglée au comptant est un paiement non récurrent. La partie à crédit est enregistrée au compte 1682 si elle est matérialisée par des billets de fonds, ou au compte 484 si elle n’est pas matérialisée par des billets de fonds.',
+    keyConcepts: [
+      { label: 'Actif repris − passif/dettes repris', keywords: ['difference', 'actif', 'passif', 'dettes', 'reprises', 'fonds de commerce'] },
+      { label: 'Compte 1682 avec billets de fonds', keywords: ['1682', 'billets de fonds', 'billet'] },
+      { label: 'Compte 484 sans billets de fonds', keywords: ['484', 'sans', 'non materialisee'] },
+    ],
+  },
+  {
+    id: 'qro-gi332-8',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    prompt:
+      'Expliquez les règles de fonctionnement des comptes d’actif et des comptes du passif ainsi que le principe de la partie double.',
+    modelAnswer:
+      'Par convention, la partie gauche d’un compte est le Débit et la partie droite le Crédit. Les comptes d’actif augmentent au débit (emplois) et diminuent au crédit (ressources). Les comptes du passif augmentent au crédit et diminuent au débit. En vertu du principe de la partie double, chaque opération mouvemente au moins deux comptes de façon équilibrée : Somme des comptes débités = Somme des comptes crédités (Total Débits = Total Crédits).',
+    keyConcepts: [
+      { label: 'Actif : + au débit, − au crédit', keywords: ['actif', 'debit', 'augmentent', 'diminuent'] },
+      { label: 'Passif : + au crédit, − au débit', keywords: ['passif', 'credit', 'ressources'] },
+      { label: 'Partie double : Total Débits = Total Crédits', keywords: ['partie double', 'total debits', 'total credits', 'somme', 'egal'] },
+    ],
+  },
+  {
+    id: 'qro-gi332-9',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    prompt:
+      'Comment calcule-t-on le solde d’un compte et où le place-t-on à l’ouverture puis à la clôture de la période ?',
+    modelAnswer:
+      'Le solde est la différence entre le total le plus fort et le total le plus faible (Total Débit − Total Crédit). Il est débiteur si Total Débit > Total Crédit, créditeur si Total Crédit > Total Débit et nul en cas d’égalité. À l’ouverture (solde initial), le solde se place de son côté naturel (débiteur au débit, créditeur au crédit). À la clôture, il s’inscrit du côté le plus faible pour équilibrer le compte (solde débiteur au crédit, créditeur au débit).',
+    keyConcepts: [
+      { label: 'Différence total fort − total faible', keywords: ['difference', 'total fort', 'total faible', 'total debit', 'total credit'] },
+      { label: 'Débiteur / créditeur / nul', keywords: ['debiteur', 'crediteur', 'nul'] },
+      { label: 'Placement à l’ouverture vs à la clôture', keywords: ['ouverture', 'cloture', 'plus faible', 'initial'] },
+    ],
+  },
+  {
+    id: 'qro-gi332-10',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    prompt:
+      'Énumérez les quatre livres comptables obligatoires selon l’article 19 de l’AUDCIF révisé (2017) et précisez le rôle du journal, du grand livre et de la balance.',
+    modelAnswer:
+      'Les quatre livres obligatoires sont le livre journal, le grand livre, la balance générale et le livre d’inventaire. Le livre journal enregistre chronologiquement chaque opération (sans blanc ni surcharge) pour garantir la légalité et la partie double. Le grand livre regroupe l’ensemble des comptes ouverts par report du journal. La balance récapitule tous les comptes, leurs mouvements et leurs soldes (à 4 ou 6 colonnes) afin de vérifier l’exactitude des reports et donner la situation générale de l’entité.',
+    keyConcepts: [
+      { label: 'Quatre livres : journal, grand livre, balance, inventaire', keywords: ['journal', 'grand livre', 'balance', 'inventaire'] },
+      { label: 'Journal : chronologique, sans blanc ni surcharge', keywords: ['chronologique', 'sans blanc', 'surcharge', 'legale'] },
+      { label: 'Grand livre (report) et balance (contrôle / soldes)', keywords: ['report', 'comptes ouverts', 'mouvements', 'soldes', 'verifier'] },
+    ],
+  },
 ];

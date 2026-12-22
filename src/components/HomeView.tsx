@@ -127,7 +127,7 @@ export function HomeView({
       case 'qro':
         return 'Faire les QRO';
       case 'starter':
-        return '2 exercices sans aide';
+        return 'Exercices sans aide';
       default:
         return 'Leçon maîtrisée';
     }
@@ -145,15 +145,16 @@ export function HomeView({
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl space-y-2.5">
             <p className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
-              DUT 2 GI · IUT de Douala · {ALL_SUBJECTS.length} matières · {ARCHIVE_DOCUMENTS.length} PDF
+              DUT 2 GI · IUT de Douala · {ALL_SUBJECTS.length} matières ·{' '}
+              {ARCHIVE_DOCUMENTS.filter((d) => Boolean(d.pdfUrl)).length} PDF
             </p>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
               Tableau de maîtrise par leçon
             </h1>
             <p className="text-sm leading-relaxed text-slate-600 sm:text-[15px]">
               Uniquement le contenu des cours officiels. Une leçon est validée lorsque le
-              cours est lu, au moins 10 QCM sont faits, les 10 QRO sont corrigées et les 2
-              exercices de démarrage sont résolus à la main sans aide.
+              cours est lu, au moins 10 QCM sont faits, les 10 QRO sont corrigées et les
+              exercices de démarrage sont résolus sur le site sans aide.
             </p>
           </div>
 
@@ -174,7 +175,7 @@ export function HomeView({
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100"
             >
               <FolderArchive className="h-4 w-4 text-slate-500" />
-              Ouvrir les {ARCHIVE_DOCUMENTS.length} PDF sources
+              Ouvrir les {ARCHIVE_DOCUMENTS.filter((d) => Boolean(d.pdfUrl)).length} PDF sources
             </button>
           </div>
         </div>
@@ -328,7 +329,7 @@ export function HomeView({
                               ) : m.isComplete ? (
                                 <span className="inline-flex items-center gap-1 text-amber-700">
                                   <AlertTriangle className="h-3.5 w-3.5" />
-                                  À consolider (&lt; 60 %)
+                                  À consolider
                                 </span>
                               ) : (
                                 `${gatesDone}/4 étapes validées`

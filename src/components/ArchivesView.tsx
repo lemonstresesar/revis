@@ -120,13 +120,14 @@ export function ArchivesView({
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-indigo-700">
               <FolderArchive className="h-4 w-4" />
-              Bibliothèque officielle · {ARCHIVE_DOCUMENTS.length} supports PDF
+              Bibliothèque officielle ·{' '}
+              {ARCHIVE_DOCUMENTS.filter((d) => Boolean(d.pdfUrl)).length} PDF disponibles
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">
               Supports de cours & sauvegarde
             </h1>
             <p className="text-sm text-slate-600">
-              Tous les documents PDF fournis sont accessibles directement hors ligne et
+              Les documents PDF importés sont accessibles directement hors ligne et
               indexés par unité d’enseignement.
             </p>
           </div>
@@ -313,15 +314,21 @@ export function ArchivesView({
                       </div>
 
                       <div className="mt-4 flex items-center justify-end border-t border-slate-100 pt-3">
-                        <a
-                          href={doc.pdfUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-indigo-600"
-                        >
-                          Ouvrir le PDF
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
+                        {doc.pdfUrl ? (
+                          <a
+                            href={doc.pdfUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-indigo-600"
+                          >
+                            Ouvrir le PDF
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-800">
+                            PDF source non importé
+                          </span>
+                        )}
                       </div>
                     </article>
                   ))}

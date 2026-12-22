@@ -26,9 +26,9 @@ export const UES: UE[] = [
     title: 'Développement, Modélisation & Données',
     shortTitle: 'Dev & Données',
     color: 'indigo',
-    accentBg: 'bg-indigo-600',
-    borderClass: 'border-indigo-500/30',
-    textClass: 'text-indigo-700 dark:text-indigo-300',
+    accentBg: 'bg-indigo-50/90',
+    borderClass: 'border-indigo-200',
+    textClass: 'text-indigo-700',
     subjectCodes: ['GI 321', 'GI 322A', 'GI 323', 'GI 343'],
   },
   {
@@ -37,9 +37,9 @@ export const UES: UE[] = [
     title: 'Mathématiques & Optimisation',
     shortTitle: 'Maths & RO',
     color: 'emerald',
-    accentBg: 'bg-emerald-600',
-    borderClass: 'border-emerald-500/30',
-    textClass: 'text-emerald-700 dark:text-emerald-300',
+    accentBg: 'bg-emerald-50/90',
+    borderClass: 'border-emerald-200',
+    textClass: 'text-emerald-700',
     subjectCodes: ['GI 201', 'GI 202', 'GI 322B'],
   },
   {
@@ -48,10 +48,10 @@ export const UES: UE[] = [
     title: 'Environnement Professionnel & Droit',
     shortTitle: 'Pro & Droit',
     color: 'amber',
-    accentBg: 'bg-amber-600',
-    borderClass: 'border-amber-500/30',
-    textClass: 'text-amber-700 dark:text-amber-300',
-    subjectCodes: ['GI 312', 'GI-GRT 312', 'GI 315', 'GI 333'],
+    accentBg: 'bg-amber-50/90',
+    borderClass: 'border-amber-200',
+    textClass: 'text-amber-800',
+    subjectCodes: ['GI 312', 'GI-GRT 312', 'GI 315', 'GI 333', 'GI 332'],
   },
 ];
 
@@ -420,6 +420,64 @@ export const INITIAL_FLASHCARDS: Flashcard[] = [
     front: 'Estimation — Pourquoi diviser par n − 1 ? Et l’intervalle d’une proportion ?',
     back: 'S² = (1/n)Σ(x_i − x̄)² est biaisé : E(S²) = ((n − 1)/n)σ² ; S_c² = (1/(n − 1))Σ(x_i − x̄)² est sans biais. Proportion : p̂ ± q(1 − α/2)·√(p̂(1 − p̂)/n), valable si n·p̂ > 5 et n(1 − p̂) > 5.',
   },
+
+  // GI 332 — Comptabilité et méthodes de gestion (OHADA)
+  {
+    id: 'fc-gi332-1',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    front: 'OHADA — Dates clés de l’AUDCIF révisé (2017) ?',
+    back: 'Révisé le 26 janvier 2017 à Brazzaville, publié au JO le 15 février 2017. Entrée en vigueur : 1er janvier 2018 (comptes personnels/sociaux) et 1er janvier 2019 (comptes consolidés, combinés et normes IFRS).',
+  },
+  {
+    id: 'fc-gi332-2',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    front: 'SYSCOHADA révisé — Citer les 5 postulats et les 5 conventions ?',
+    back: 'Postulats : entité, comptabilité d’engagement, spécialisation des exercices, permanence des méthodes, prééminence de la réalité économique. Conventions : coût historique, prudence, régularité/transparence, correspondance clôture–ouverture, importance significative.',
+  },
+  {
+    id: 'fc-gi332-3',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    front: 'Flux économiques — Origine vs Destination ?',
+    back: 'Origine (A) = Ressource (moyen de financement). Destination (B) = Emploi (utilisation). Trois natures : flux réels (biens), de services et financiers (monnaie). Toujours Ressource = Emploi.',
+  },
+  {
+    id: 'fc-gi332-4',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    front: 'Bilan OHADA — Formules du Résultat et de la Situation Nette ?',
+    back: 'Total Actif = Total Passif. Résultat = Total Biens − (Capital + Dettes). Situation nette = Biens − Dettes (hors capital) = Capital ± Résultat.',
+  },
+  {
+    id: 'fc-gi332-5',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    front: 'Fonds de commerce — Valeur nette et comptes de crédit ?',
+    back: 'Valeur nette = Actifs repris − Dettes reprises. Partie à crédit : compte 1682 si matérialisée par des billets de fonds, compte 484 sinon.',
+  },
+  {
+    id: 'fc-gi332-6',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    front: 'Comptes — Comment fonctionnent l’actif, le passif et le solde ?',
+    back: 'Actif : + au Débit, − au Crédit. Passif : + au Crédit, − au Débit. Solde = Total fort − Total faible. À la clôture, il se place du côté le plus faible pour équilibrer le compte.',
+  },
+  {
+    id: 'fc-gi332-7',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    front: 'AUDCIF art. 19 — Quels sont les 4 livres comptables obligatoires ?',
+    back: 'Le livre journal, le grand livre, la balance générale et le livre d’inventaire.',
+  },
+  {
+    id: 'fc-gi332-8',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    front: 'Journal OHADA — Écriture type d’achat à crédit avec TVA (19,25 %) ?',
+    back: 'Débit : 601 (Achat marchandises, HT) et 4452 (État, TVA récupérable, 19,25 %). Crédit : 4011 (Fournisseurs, Net à payer TTC).',
+  },
 ];
 
 export const ARCHIVE_DOCUMENTS: ArchiveDocument[] = [
@@ -736,7 +794,18 @@ export const ARCHIVE_DOCUMENTS: ArchiveDocument[] = [
     category: 'Stat & Proba',
     session: 'COURS',
     pages: 290,
-    pdfUrl: '/assets/aistudio/Statistique_Probabilite_IUT_6ec1d881.pdf',
     contents: ['Statistique descriptive & régression', 'Probabilités, Bayes & lois usuelles', 'Théorèmes limites & intervalles de confiance'],
+  },
+  // UE 3 — GI 332
+  {
+    id: 'doc-gi332',
+    title: 'EC GI 332 — Comptabilité et méthodes de gestion (OHADA)',
+    ueCode: 'UE 3',
+    subjectCode: 'GI 332',
+    category: 'Comptabilité OHADA',
+    session: 'COURS',
+    pages: 28,
+    pdfUrl: '/assets/aistudio/GI_131_COMPTABILIT__et_METH_de_Gestiojn_f7d8cd95.pdf',
+    contents: ['AUDCIF 2017, postulats & conventions', 'Flux, bilan & fonds de commerce', 'Comptes, partie double & livres comptables'],
   },
 ];

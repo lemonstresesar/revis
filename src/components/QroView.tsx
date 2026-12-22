@@ -216,7 +216,7 @@ export const QroView: React.FC<QroViewProps> = ({
                 onClick={() => onGoToStarter(activeSubject.code)}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 transition cursor-pointer"
               >
-                Passer aux 2 exercices de démarrage
+                Passer aux exercices de démarrage
                 <ArrowRight className="w-4 h-4" />
               </button>
             )}

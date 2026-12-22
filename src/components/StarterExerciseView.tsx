@@ -19,6 +19,7 @@ import {
   checkQuestionAnswer,
   formatExpectedAnswer,
   gradeStarterExercise,
+  isValidStarterAttempt as isValidAttempt,
   STARTER_PASS_RATIO,
 } from '../utils/starterCheck';
 import { ScratchCalculator } from './ScratchCalculator';
@@ -32,11 +33,6 @@ interface StarterExerciseViewProps {
   onGoToCourses?: (subjectCode: string) => void;
   onGoToQuiz?: (subjectCode: string) => void;
   onGoToQro?: (subjectCode: string) => void;
-}
-
-/** Un enregistrement valide a le format multi-questions (les anciens formats sont ignorés). */
-function isValidAttempt(attempt: StarterAttemptRecord | undefined): attempt is StarterAttemptRecord {
-  return Boolean(attempt && attempt.answers && attempt.results && typeof attempt.score === 'number');
 }
 
 const PASS_PERCENT = Math.round(STARTER_PASS_RATIO * 100);

@@ -1,8 +1,24 @@
-import type { StarterExercise, StarterQuestion } from '../types/revision';
+import type { StarterAttemptRecord, StarterExercise, StarterQuestion } from '../types/revision';
 import { evaluateExpression } from './calc';
 
 /** Part de questions justes pour considérer un exercice de démarrage comme réussi. */
 export const STARTER_PASS_RATIO = 0.7;
+
+/** Un enregistrement valide suit le format multi-questions (les anciens formats sont ignorés). */
+export function isValidStarterAttempt(
+  attempt: StarterAttemptRecord | undefined
+): attempt is StarterAttemptRecord {
+  return Boolean(
+    attempt &&
+      typeof attempt === 'object' &&
+      attempt.answers &&
+      typeof attempt.answers === 'object' &&
+      attempt.results &&
+      typeof attempt.results === 'object' &&
+      typeof attempt.score === 'number' &&
+      typeof attempt.total === 'number'
+  );
+}
 
 export function normalizeTextAnswer(raw: string): string {
   return raw

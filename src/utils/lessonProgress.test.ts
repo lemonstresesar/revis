@@ -106,3 +106,14 @@ test('lesson is not complete until all 4 gates are finished', () => {
   assert.equal(status.isMastered, true);
   assert.equal(status.nextStep, 'done');
 });
+
+test('legacy starter attempt format is ignored when computing mastery', () => {
+  const p = getDefaultProgress();
+  p.starterAttempts = {
+    'st-0': { isCorrect: true, submittedAt: '2026-12-18' } as unknown as typeof p.starterAttempts[string],
+  };
+  const status = computeLessonMastery(subject, quizzes, qros, starters, p);
+  assert.equal(status.startersCompleted, 0);
+  assert.equal(status.startersPassed, 0);
+  assert.equal(status.isStarterDone, false);
+});

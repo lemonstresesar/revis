@@ -168,7 +168,7 @@ export interface ArchiveDocument {
   category?: string;
   session: 'COURS' | 'TP' | 'SN' | 'RAT';
   pages: number;
-  pdfUrl: string;
+  pdfUrl?: string;
   driveUrl?: string;
   contents: string[];
 }

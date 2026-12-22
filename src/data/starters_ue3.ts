@@ -1265,4 +1265,302 @@ export const STARTERS_UE3: StarterExercise[] = [
     takeaway:
       'Loi normale : on réduit z = (y − μ)/σ puis on lit la table (symétrie Φ(−z) = 1 − Φ(z)). Intervalle de confiance de la moyenne (σ connu) : x̄ ± 1,96 σ/√n à 95 % ; la taille de l’échantillon croît comme le carré de la précision voulue.',
   },
+
+  // GI 332 — Comptabilité et méthodes de gestion (OHADA)
+  {
+    id: 'st-gi332-1',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    title: 'Bilan d’ouverture et détermination du capital (OHADA)',
+    topic: 'Chapitre 3 : actif, passif et égalité fondamentale du bilan',
+    statement:
+      'Au 01/01/N, la SARL DIGI-PLUS est créée avec les éléments patrimoniaux ci-dessous (en FCFA). Le capital social reste à déterminer afin d’équilibrer le bilan d’ouverture.',
+    context:
+      'Terrain                      : 3 000 000\nBâtiments                    : 4 500 000\nMatériel de transport        : 2 400 000\nMatériel informatique        : 1 600 000\nMarchandises                 : 1 800 000\nClients                      :   900 000\nBanque                       : 1 500 000\nCaisse                       :   300 000\nEmprunt à long terme         : 3 200 000\nFournisseurs                 : 1 400 000\nDettes organismes sociaux    :   400 000\nCapital                      : ?',
+    questions: [
+      choiceQ(
+        'st-gi332-1-q1',
+        'a)',
+        'Quelle est la nature de ce bilan établi au jour de la création ?',
+        [
+          'Bilan de clôture',
+          'Bilan d’ouverture',
+          'Balance à 6 colonnes',
+          'Grand livre général',
+        ],
+        1,
+        '1. Ce tableau présente la situation patrimoniale au 01/01/N, date de création de la SARL DIGI-PLUS.\n2. Il s’agit donc d’un bilan d’ouverture (et non d’un bilan de clôture ni d’une balance).\n3. À cette date, l’entité n’a encore réalisé aucune opération d’exploitation.\n4. Retenir : création = bilan d’ouverture ; fin d’exercice = bilan de clôture.'
+      ),
+      numQ(
+        'st-gi332-1-q2',
+        'b)',
+        'Calculer le total des immobilisations (Terrain, Bâtiments, Matériel de transport, Matériel informatique).',
+        11500000,
+        0,
+        '1. Les immobilisations regroupent les biens durables destinés à rester dans l’entité.\n2. Somme : 3 000 000 + 4 500 000 + 2 400 000 + 1 600 000.\n3. Calcul intermédiaire : 7 500 000 + 4 000 000 = 11 500 000.\nRésultat : 11 500 000 FCFA. Piège : ne pas inclure les marchandises (actif circulant) ni la caisse/banque (trésorerie).',
+        { unit: 'FCFA' }
+      ),
+      numQ(
+        'st-gi332-1-q3',
+        'c)',
+        'Calculer le Total Actif (total des biens et créances).',
+        16000000,
+        0,
+        '1. Total Actif = Immobilisations + Actif circulant + Trésorerie.\n2. Actif circulant et trésorerie : 1 800 000 + 900 000 + 1 500 000 + 300 000 = 4 500 000.\n3. Total Actif = 11 500 000 + 4 500 000 = 16 000 000.\nRésultat : 16 000 000 FCFA. Piège : les clients sont une créance (actif), à ne pas confondre avec les fournisseurs (dettes au passif).',
+        { unit: 'FCFA' }
+      ),
+      numQ(
+        'st-gi332-1-q4',
+        'd)',
+        'Calculer le total des dettes envers les tiers (Emprunt, Fournisseurs, Organismes sociaux).',
+        5000000,
+        0,
+        '1. Les dettes figurent au passif et constituent des ressources externes.\n2. Somme : 3 200 000 + 1 400 000 + 400 000.\n3. Calcul intermédiaire : 4 600 000 + 400 000 = 5 000 000.\nRésultat : 5 000 000 FCFA. Vérification : chaque poste représente une obligation de payer envers un tiers.',
+        { unit: 'FCFA' }
+      ),
+      numQ(
+        'st-gi332-1-q5',
+        'e)',
+        'Déterminer le montant du Capital social qui équilibre le bilan d’ouverture.',
+        11000000,
+        0,
+        '1. Égalité fondamentale du bilan : Total Actif = Total Passif.\n2. À l’ouverture, Total Passif = Capital + Dettes (sans résultat).\n3. Donc Capital = Total Actif − Total Dettes = 16 000 000 − 5 000 000 = 11 000 000.\nRésultat : 11 000 000 FCFA. Contrôle : 11 000 000 + 5 000 000 = 16 000 000 = Total Actif.',
+        { unit: 'FCFA' }
+      ),
+      numQ(
+        'st-gi332-1-q6',
+        'f)',
+        'Quel est le montant du résultat dans un bilan d’ouverture ?',
+        0,
+        0,
+        '1. Le résultat traduit le profit ou la perte généré par les opérations d’un exercice écoulé.\n2. À la création de l’entité (bilan d’ouverture), aucune activité n’a encore eu lieu.\n3. Le résultat est donc obligatoirement nul (0 FCFA) ; il n’apparaîtra qu’au premier bilan de clôture.\nRésultat : 0 FCFA.',
+        { unit: 'FCFA' }
+      ),
+    ],
+    takeaway:
+      'Pour tout bilan d’ouverture : Total Actif = Total Passif, résultat = 0 et Capital = Total Biens (Actif) − Total Dettes.',
+  },
+  {
+    id: 'st-gi332-2',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    title: 'Résultat et situation nette par deux méthodes',
+    topic: 'Chapitre 3 : variation des postes du bilan et patrimoine net',
+    statement:
+      'À la fin de l’exercice, les Éts HORIZON communiquent les postes suivants (en FCFA) afin d’établir leur bilan de clôture et d’évaluer leur situation nette.',
+    context:
+      'Construction  :  8 000 000      Capital       : 10 500 000\nMatériel      :  2 500 000      Emprunt       :  4 000 000\nMarchandises  :  3 100 000      Fournisseurs  :  1 200 000\nClients       :  1 150 000\nBanque        :  1 800 000\nCaisse        :    450 000',
+    questions: [
+      numQ(
+        'st-gi332-2-q1',
+        'a)',
+        'Calculer le Total des biens et créances (Total Actif).',
+        17000000,
+        0,
+        '1. Postes d’actif : Construction, Matériel, Marchandises, Clients, Banque et Caisse.\n2. Calcul : 8 000 000 + 2 500 000 + 3 100 000 + 1 150 000 + 1 800 000 + 450 000.\n3. Regroupement : (8 000 000 + 2 500 000 = 10 500 000) + (3 100 000 + 1 150 000 = 4 250 000) + (1 800 000 + 450 000 = 2 250 000) = 17 000 000.\nRésultat : 17 000 000 FCFA.',
+        { unit: 'FCFA' }
+      ),
+      numQ(
+        'st-gi332-2-q2',
+        'b)',
+        'Calculer le total des dettes (hors capital).',
+        5200000,
+        0,
+        '1. Les dettes envers les tiers comprennent l’Emprunt et les Fournisseurs.\n2. Calcul : 4 000 000 + 1 200 000 = 5 200 000.\n3. Le capital (10 500 000) relève des capitaux propres, jamais des dettes envers les tiers.\nRésultat : 5 200 000 FCFA.',
+        { unit: 'FCFA' }
+      ),
+      numQ(
+        'st-gi332-2-q3',
+        'c)',
+        'Calculer le résultat de l’exercice avec la formule Résultat = Total Biens − (Capital + Dettes).',
+        1300000,
+        0,
+        '1. Capital + Dettes = 10 500 000 + 5 200 000 = 15 700 000.\n2. Résultat = Total Biens − (Capital + Dettes) = 17 000 000 − 15 700 000.\n3. On obtient +1 300 000 FCFA.\nRésultat : 1 300 000 FCFA. Contrôle : au passif, 10 500 000 + 1 300 000 + 5 200 000 = 17 000 000 = Total Actif.',
+        { unit: 'FCFA' }
+      ),
+      choiceQ(
+        'st-gi332-2-q4',
+        'd)',
+        'Comment interpréter et inscrire ce résultat au bilan ?',
+        [
+          'Perte au débit de la caisse',
+          'Bénéfice au passif avec +',
+          'Perte au passif avec −',
+          'Bénéfice à l’actif immobilisé',
+        ],
+        1,
+        '1. Le résultat vaut +1 300 000 FCFA (> 0) : il s’agit donc d’un bénéfice (profit).\n2. En comptabilité OHADA, le résultat s’inscrit au passif dans les capitaux propres.\n3. Un bénéfice s’y ajoute avec le signe +, alors qu’une perte s’y retranche avec le signe −.\nRésultat : bénéfice inscrit au passif avec un signe +.'
+      ),
+      numQ(
+        'st-gi332-2-q5',
+        'e)',
+        'Calculer la situation nette par la méthode patrimoniale : S.N. = Biens − Dettes.',
+        11800000,
+        0,
+        '1. Formule du cours : Situation Nette (S.N.) = Biens − Dettes (en dehors du capital).\n2. Substitution : 17 000 000 − 5 200 000.\n3. Calcul : 11 800 000 FCFA.\nRésultat : 11 800 000 FCFA. Cette somme mesure la valeur nette appartenant aux propriétaires.',
+        { unit: 'FCFA' }
+      ),
+      choiceQ(
+        'st-gi332-2-q6',
+        'f)',
+        'Quelle seconde formule confirme exactement la situation nette ?',
+        [
+          'Capital − Dettes = 5 300 000',
+          'Biens + Dettes = 22 200 000',
+          'Capital + Résultat = 11 800 000',
+          'Dettes + Résultat = 6 500 000',
+        ],
+        2,
+        '1. Seconde formule du cours : Situation Nette = Capital ± Résultat.\n2. Comme le résultat est un bénéfice (+1 300 000), on additionne : 10 500 000 + 1 300 000 = 11 800 000 FCFA.\n3. Les deux méthodes donnent strictement le même montant (11 800 000 FCFA), ce qui valide la justesse du bilan.'
+      ),
+    ],
+    takeaway:
+      'Toujours vérifier la situation nette par les deux méthodes : Biens − Dettes (hors capital) = Capital ± Résultat.',
+  },
+  {
+    id: 'st-gi332-3',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    title: 'Acquisition d’un fonds de commerce et règlement mixte',
+    topic: 'Chapitre 3 : reprise d’actif/passif et comptes 1682 / 484',
+    statement:
+      'Le 01/01/N, la société ALPHA acquiert le fonds de commerce de l’entité BETA (valeurs en FCFA). ALPHA remet le jour même un chèque bancaire représentant les 3/4 de la valeur nette du fonds et s’engage à payer le reste à crédit sans billets de fonds.',
+    context:
+      'Terrain                  : 1 200 000\nMatériel de transport    : 2 800 000\nMobilier de bureau       :   900 000\nMarchandises             : 1 500 000\nCréances clients reprises:   800 000\nDettes fournisseurs      : 1 600 000\nDettes fiscales          :   400 000',
+    questions: [
+      numQ(
+        'st-gi332-3-q1',
+        'a)',
+        'Calculer le total des éléments d’actif repris (biens et créances).',
+        7200000,
+        0,
+        '1. Actifs repris : Terrain, Matériel de transport, Mobilier, Marchandises et Créances clients.\n2. Somme : 1 200 000 + 2 800 000 + 900 000 + 1 500 000 + 800 000.\n3. Regroupement : 4 000 000 + 2 400 000 + 800 000 = 7 200 000.\nRésultat : 7 200 000 FCFA.',
+        { unit: 'FCFA' }
+      ),
+      numQ(
+        'st-gi332-3-q2',
+        'b)',
+        'Calculer le total des dettes reprises par la société ALPHA.',
+        2000000,
+        0,
+        '1. Dettes reprises : dettes fournisseurs et dettes fiscales.\n2. Somme : 1 600 000 + 400 000 = 2 000 000.\n3. Piège : les créances clients (800 000) sont un droit à encaisser (actif), jamais une dette.',
+        { unit: 'FCFA' }
+      ),
+      numQ(
+        'st-gi332-3-q3',
+        'c)',
+        'Déterminer la valeur nette du fonds de commerce (montant dû au cédant BETA).',
+        5200000,
+        0,
+        '1. Formule du cours : Valeur nette du fonds = Total Actif repris − Total Passif (dettes) repris.\n2. Substitution : 7 200 000 − 2 000 000 = 5 200 000.\n3. ALPHA ne paie pas les actifs bruts puisqu’elle reprend aussi la charge des dettes de BETA.\nRésultat : 5 200 000 FCFA.',
+        { unit: 'FCFA' }
+      ),
+      numQ(
+        'st-gi332-3-q4',
+        'd)',
+        'Calculer le montant du chèque bancaire remis au comptant (3/4 de la valeur nette).',
+        3900000,
+        0,
+        '1. Fraction réglée immédiatement : 3/4 de 5 200 000.\n2. Un quart : 5 200 000 / 4 = 1 300 000.\n3. Trois quarts : 1 300 000 × 3 = 3 900 000.\nRésultat : 3 900 000 FCFA. Ce décaissement constitue une opération non récurrente.',
+        { unit: 'FCFA' }
+      ),
+      numQ(
+        'st-gi332-3-q5',
+        'e)',
+        'Calculer le montant restant dû à crédit à l’entité BETA.',
+        1300000,
+        0,
+        '1. Solde restant dû = Valeur nette − Paiement au comptant.\n2. Substitution : 5 200 000 − 3 900 000 = 1 300 000.\n3. Contrôle : cela correspond bien à 1/4 × 5 200 000 = 1 300 000.\nRésultat : 1 300 000 FCFA.',
+        { unit: 'FCFA' }
+      ),
+      choiceQ(
+        'st-gi332-3-q6',
+        'f)',
+        'La partie à crédit n’étant pas matérialisée par des billets de fonds, quel compte utilise-t-on ?',
+        [
+          '1682',
+          '4452',
+          '601',
+          '484',
+        ],
+        3,
+        '1. Le chapitre 3 distingue deux cas pour la dette née d’une acquisition de fonds de commerce.\n2. Si elle est matérialisée par des billets de fonds, on utilise le compte 1682.\n3. Si elle n’est pas matérialisée par des billets de fonds, on utilise le compte 484.\nRésultat : compte 484.'
+      ),
+    ],
+    takeaway:
+      'Reprise de fonds de commerce : Valeur nette = Actifs repris − Dettes reprises ; dette à crédit = 1682 (avec billets de fonds) ou 484 (sans billets).',
+  },
+  {
+    id: 'st-gi332-4',
+    subjectCode: 'GI 332',
+    ueId: 'ue33',
+    title: 'Solde d’un compte Caisse et écriture d’achat avec TVA',
+    topic: 'Chapitres 4 & 5 : débit/crédit, solde et livre journal (TVA 19,25 %)',
+    statement:
+      'On étudie deux opérations de l’entité DELTA en mars N (valeurs en FCFA) : d’abord le suivi du compte Caisse (actif), puis un achat de marchandises à crédit soumis à la TVA au taux de 19,25 %.',
+    context:
+      'A. Compte Caisse (mars N)\n   Solde initial débiteur        :   500 000\n   Apport en espèces             : 1 200 000\n   Vente au comptant en espèces  :   450 000\n   Achat marchandises en espèces :   700 000\n   Facture électricité (espèces) :    85 000\n   Retrait besoins personnels    :   165 000\n\nB. Le 20/03/N : achat de marchandises à crédit\n   Montant HT : 800 000 FCFA   |   TVA : 19,25 %',
+    questions: [
+      numQ(
+        'st-gi332-4-q1',
+        'a)',
+        'Calculer le total des sommes portées au Débit du compte Caisse (solde initial + entrées).',
+        2150000,
+        0,
+        '1. La Caisse est un compte d’actif : son solde initial débiteur et toutes les entrées d’espèces vont au Débit.\n2. Somme : 500 000 + 1 200 000 + 450 000.\n3. Calcul : 1 700 000 + 450 000 = 2 150 000.\nRésultat : 2 150 000 FCFA. Piège : ne pas oublier le solde initial débiteur.',
+        { unit: 'FCFA' }
+      ),
+      numQ(
+        'st-gi332-4-q2',
+        'b)',
+        'Calculer le total des sommes portées au Crédit du compte Caisse (sorties d’espèces).',
+        950000,
+        0,
+        '1. Toutes les sorties d’espèces diminuent l’actif Caisse et s’inscrivent donc au Crédit.\n2. Somme : 700 000 + 85 000 + 165 000.\n3. Calcul : 85 000 + 165 000 = 250 000 ; 700 000 + 250 000 = 950 000.\nRésultat : 950 000 FCFA.',
+        { unit: 'FCFA' }
+      ),
+      numQ(
+        'st-gi332-4-q3',
+        'c)',
+        'Calculer le solde de clôture du compte Caisse.',
+        1200000,
+        0,
+        '1. Formule du cours : Solde = Total fort − Total faible = Total Débit − Total Crédit.\n2. Substitution : 2 150 000 − 950 000.\n3. Calcul : 1 200 000 FCFA.\nRésultat : 1 200 000 FCFA (positif en débit, ce qui est normal pour une caisse).',
+        { unit: 'FCFA' }
+      ),
+      choiceQ(
+        'st-gi332-4-q4',
+        'd)',
+        'Quelle est la nature de ce solde et de quel côté s’inscrit-il à la clôture ?',
+        [
+          'Débiteur, inscrit au crédit',
+          'Débiteur, inscrit au débit',
+          'Créditeur, inscrit au débit',
+          'Créditeur, inscrit au crédit',
+        ],
+        0,
+        '1. Total Débit (2 150 000) > Total Crédit (950 000) : le solde est débiteur.\n2. À la clôture, pour égaliser les deux colonnes (Total Débit = Total Crédit = 2 150 000), on inscrit le solde du côté le plus faible.\n3. Le solde débiteur s’inscrit donc au Crédit à la clôture, puis sera repris au Débit à l’ouverture suivante.'
+      ),
+      numQ(
+        'st-gi332-4-q5',
+        'e)',
+        'Pour l’achat du 20/03/N, calculer le montant de la TVA à 19,25 % débitée au compte 4452.',
+        154000,
+        0,
+        '1. Formule : TVA = Montant HT × taux.\n2. Substitution : 800 000 × 0,1925.\n3. Calcul : 800 000 × 19,25 / 100 = 8 000 × 19,25 = 154 000.\nRésultat : 154 000 FCFA au débit du compte 4452 (État, TVA récupérable).',
+        { unit: 'FCFA' }
+      ),
+      numQ(
+        'st-gi332-4-q6',
+        'f)',
+        'Calculer le Net à Payer (TTC) crédité au compte fournisseur 4011.',
+        954000,
+        0,
+        '1. Formule : Net à Payer (NAP) = Montant HT + TVA.\n2. Substitution : 800 000 + 154 000 = 954 000.\n3. Vérification partie double : Débit (601 : 800 000 + 4452 : 154 000 = 954 000) = Crédit (4011 : 954 000).\nRésultat : 954 000 FCFA.',
+        { unit: 'FCFA' }
+      ),
+    ],
+    takeaway:
+      'Caisse (actif) : entrées au Débit, sorties au Crédit, solde débiteur placé au Crédit à la clôture. Journal avec TVA : 601 (HT) + 4452 (TVA 19,25 %) au Débit = 4011 (TTC) au Crédit.',
+  },
 ];
